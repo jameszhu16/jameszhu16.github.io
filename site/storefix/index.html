@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storefix — AI shopping answers and public store pages</title>
+  <meta name="description" content="Storefix helps US small online shops show up in AI shopping answers and improve public store pages. Request a free 1-page store audit of public pages.">
+  <link rel="canonical" href="https://jamesjz.com/storefix/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28">
+        Storefix
+      </a>
+      <nav class="nav" aria-label="Storefix">
+        <a href="#audit">Free audit</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#request">Request</a>
+        <a href="./privacy/">Privacy</a>
+        <a class="nav-cta" href="#request">Request a free audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">For US small online shops</p>
+      <h1>Show up more clearly in AI shopping answers.</h1>
+      <p class="lede">Storefix helps US small online shops show up in AI shopping answers and improve public store pages. Start with a free 1-page store audit of public pages.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#request">Request a free audit</a>
+        <a class="btn btn-secondary" href="#pricing">View pricing</a>
+      </div>
+    </section>
+
+    <hr class="section-rule wrap">
+
+    <section class="section wrap" id="audit">
+      <p class="eyebrow">Free 1-page store audit</p>
+      <h2>A $0 review of your public store pages.</h2>
+      <p class="section-intro">The free 1-page store audit of public pages looks at what shoppers and AI shopping tools can already see. Storefix checks three things on those public pages:</p>
+      <ul class="check-list">
+        <li>
+          <h3>Product data clarity</h3>
+          <p>Whether product names, prices, availability, and key details are stated clearly on public product and collection pages.</p>
+        </li>
+        <li>
+          <h3>Structured information</h3>
+          <p>Whether public pages present organized store and product information that AI shopping answers can read and reuse.</p>
+        </li>
+        <li>
+          <h3>Page readability for AI shopping answers</h3>
+          <p>Whether public store pages are written and arranged so AI shopping answers can understand what the shop sells.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="pricing">
+      <p class="eyebrow">Pricing</p>
+      <h2>Simple plans for ongoing Storefix work.</h2>
+      <p class="section-intro">Start with the free audit. Paid plans cover continued help with public store pages and AI shopping answers.</p>
+      <div class="price-grid">
+        <article class="price-card featured">
+          <h3>Free 1-page store audit of public pages</h3>
+          <p class="price">$0</p>
+          <p>A one-page review of public store pages, covering product data clarity, structured information, and page readability for AI shopping answers.</p>
+        </article>
+        <article class="price-card">
+          <h3>Monthly</h3>
+          <p class="price">First month free, then $15<span>/month</span></p>
+          <p>Ongoing Storefix service after the free first month.</p>
+        </article>
+        <article class="price-card">
+          <h3>6-month subscription</h3>
+          <p class="price">$81</p>
+          <p>Storefix service billed as a 6-month subscription.</p>
+        </article>
+        <article class="price-card">
+          <h3>1-year subscription</h3>
+          <p class="price">$144</p>
+          <p>Storefix service billed as a 1-year subscription.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="request">
+      <p class="eyebrow">Contact</p>
+      <h2>Request the free 1-page store audit.</h2>
+      <p class="section-intro">Share a work or contact email, the store website URL, and the store platform. This site is static, so the form prepares an email to Storefix and also shows the request details on this page.</p>
+
+      <div class="form-panel">
+        <form id="audit-form" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="email">Work/contact email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div>
+              <label for="store-url">Store website URL</label>
+              <input id="store-url" name="store-url" type="text" inputmode="url" autocomplete="url" required aria-describedby="url-hint url-error">
+              <span class="hint" id="url-hint">Example: https://www.yourstore.com</span>
+              <p class="field-error" id="url-error" hidden></p>
+            </div>
+            <div>
+              <label for="platform">Store platform</label>
+              <select id="platform" name="platform" required aria-describedby="platform-error">
+                <option value="">Select a platform</option>
+                <option value="Shopify">Shopify</option>
+                <option value="WooCommerce">WooCommerce</option>
+                <option value="Squarespace">Squarespace</option>
+                <option value="BigCommerce">BigCommerce</option>
+                <option value="Wix">Wix</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error" id="platform-error" hidden></p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Request free audit</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="confirm-panel" id="confirm-panel" hidden tabindex="-1" aria-live="polite" aria-labelledby="confirm-title">
+        <h3 id="confirm-title">Your audit request is ready</h3>
+        <p>If your email app opened, send the prepared message. If it did not, copy the details below or email Storefix directly so the request is not lost.</p>
+        <pre class="details" id="request-details"></pre>
+        <div class="form-actions">
+          <button class="btn btn-secondary" type="button" id="copy-details">Copy details</button>
+          <a class="btn btn-primary" id="confirm-mailto" href="mailto:jamesz111666@gmail.com">Email jamesz111666@gmail.com</a>
+        </div>
+        <p class="copy-status" id="copy-status"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Storefix · Public store pages and AI shopping answers</p>
+      <p><a href="./privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
