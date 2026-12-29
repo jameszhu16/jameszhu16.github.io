@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe-Coded App Pre-Launch QA Guide (Cursor, Lovable, Bolt &amp; v0) | Launch Click-Through QA</title>
+  <meta name="description" content="Six launch-day bugs common in apps built with Cursor, Lovable, Bolt, and v0, with the symptom, why Lighthouse or a local preview misses each one, and a quick manual check." />
+  <link rel="canonical" href="https://jamesjz.com/qa/vibe-code-launch-qa/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Launch Click-Through QA" />
+  <meta property="og:title" content="Vibe-Coded App Pre-Launch QA Guide (Cursor, Lovable, Bolt &amp; v0) | Launch Click-Through QA" />
+  <meta property="og:description" content="Six launch-day bugs common in apps built with Cursor, Lovable, Bolt, and v0, with the symptom, why Lighthouse or a local preview misses each one, and a quick manual check." />
+  <meta property="og:url" content="https://jamesjz.com/qa/vibe-code-launch-qa/" />
+  <meta property="og:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vibe-Coded App Pre-Launch QA Guide (Cursor, Lovable, Bolt &amp; v0) | Launch Click-Through QA" />
+  <meta name="twitter:description" content="Six launch-day bugs common in apps built with Cursor, Lovable, Bolt, and v0, with the symptom, why Lighthouse or a local preview misses each one, and a quick manual check." />
+  <meta name="twitter:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .guide-hero { padding: 48px 0 20px; }
+    .guide-hero h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 12px 0; }
+    .guide-hero p { color: var(--text-muted); font-size: 17px; max-width: 760px; margin: 0; }
+    .bug-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
+    .bug-card h2 { font-size: 20px; margin: 0 0 10px; }
+    .bug-card p { margin: 0 0 8px; color: var(--text-muted); }
+    .bug-card p:last-child { margin-bottom: 0; }
+    .bug-card strong { color: var(--text); }
+    .guide-cta { margin: 40px 0 28px; padding: 24px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-card); }
+    .guide-cta h2 { margin: 0 0 8px; font-size: 22px; }
+    .guide-cta p { margin: 0 0 16px; color: var(--text-muted); }
+    .guide-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">QA</span>
+        <span>Launch Click-Through QA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#checks">What it checks</a>
+        <a href="../demo.html">Interactive Sample</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="guide-hero">
+      <div class="eyebrow">Guide · Cursor · Lovable · Bolt · v0</div>
+      <h1>Vibe-Coded App Pre-Launch QA Guide</h1>
+      <p>AI-built apps often look finished in the editor and still fail on the deployed site. These are six launch-day bugs worth checking by hand before you ship or hand off to a client.</p>
+    </section>
+      <article class="bug-card">
+        <h2>1. Dead buttons and unmounted handlers</h2>
+        <p><strong>Symptom:</strong> A primary button looks clickable, but tapping it does nothing: no navigation, modal, or request.</p>
+        <p><strong>Why it slips through:</strong> Lighthouse scores performance and accessibility, not whether a click handler is attached. A local preview in Cursor can work while the deployed build drops the handler, or a component never mounts on the production route.</p>
+        <p><strong>Quick manual check:</strong> Open the deployed URL, click each primary button and menu toggle once, and watch for any visible change. Repeat at 390px width, because mobile menus often use different markup.</p>
+      </article>
+      <article class="bug-card">
+        <h2>2. Stripe pk_test_ keys and broken checkout links</h2>
+        <p><strong>Symptom:</strong> Checkout opens Stripe test mode, a payment link 404s, or the pricing button points to an old URL.</p>
+        <p><strong>Why it slips through:</strong> Test keys and placeholder links are normal during development, and neither Lighthouse nor a code assistant knows which key or link is live in production unless you check the deployed page.</p>
+        <p><strong>Quick manual check:</strong> Click through from pricing to checkout on the live site and confirm the checkout is in live mode and loads. Search the deployed JavaScript for pk_test_.</p>
+      </article>
+      <article class="bug-card">
+        <h2>3. Mobile sticky-header overlap and small tap targets</h2>
+        <p><strong>Symptom:</strong> On a 390×844 phone viewport, a sticky header or banner covers the main button, or buttons are smaller than 44px.</p>
+        <p><strong>Why it slips through:</strong> Desktop Lighthouse runs at a desktop viewport by default, and local editor previews are usually wide. Overlap only appears at phone widths.</p>
+        <p><strong>Quick manual check:</strong> Set the browser to 390×844, scroll to the main call-to-action, and try tapping it and the menu button with a finger or touch emulation.</p>
+      </article>
+      <article class="bug-card">
+        <h2>4. Missing or 404 og:image and “Create Next App” titles</h2>
+        <p><strong>Symptom:</strong> Shared links show no image, a broken image, or a starter title such as “Create Next App”.</p>
+        <p><strong>Why it slips through:</strong> Social metadata does not affect page speed scores, so Lighthouse rarely draws attention to it, and starter templates ship with default titles.</p>
+        <p><strong>Quick manual check:</strong> View the page source and check the title, og:title, and og:image. Open the og:image URL directly and confirm it returns an image.</p>
+      </article>
+      <article class="bug-card">
+        <h2>5. Exposed client-side secrets, .env files, and source maps</h2>
+        <p><strong>Symptom:</strong> API keys or tokens appear in JavaScript bundles, or /.env, /.git/config, or source maps are publicly readable.</p>
+        <p><strong>Why it slips through:</strong> A secret in client code does not break the page, so functional tests pass. Assistants sometimes place server keys in frontend environment variables that the bundler exposes.</p>
+        <p><strong>Quick manual check:</strong> Search built assets for key prefixes such as sk_live, and request /.env and /.git/config on the live domain. If a secret was exposed, rotate it.</p>
+      </article>
+      <article class="bug-card">
+        <h2>6. Unauthenticated /admin routes</h2>
+        <p><strong>Symptom:</strong> An admin or dashboard page opens without logging in, or shows data to a logged-out visitor.</p>
+        <p><strong>Why it slips through:</strong> These routes are often left out of the main navigation, so nobody clicks them during a demo, and automated audits usually start from linked pages only.</p>
+        <p><strong>Quick manual check:</strong> While logged out, open /admin, /dashboard, and similar internal paths and confirm they redirect to login or return an authorization error.</p>
+      </article>
+      <div class="guide-cta">
+        <h2>Want a browser to run these checks for you?</h2>
+        <p>Hosted live scanning is in early access. You can inspect a real sample report now, or request early access from the overview page.</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary" href="../demo.html">View the interactive sample report</a>
+          <a class="btn btn-secondary" href="../index.html">Request early access</a>
+        </div>
+      </div>
+    <footer class="site-footer site-footer-stack">
+      <div class="footer-top">
+        <span><strong>Launch Click-Through QA</strong> · Early Access Preview</span>
+        <span><a href="../pre-launch-checklist/">Pre-Launch QA Checklist</a> · <a href="../demo.html">View Interactive Sample Report →</a></span>
+      </div>
+      <div class="footer-disclosure">
+        <strong>Safety &amp; Privacy:</strong> Public-page checks only — the scanner skips payment forms, login forms, and destructive/account-mutating buttons (delete, cancel, unsubscribe, logout), and never submits real credentials or cards. Non-payment public test forms may receive dummy test input (use staging if that matters). Any detected secret patterns are automatically masked before storage or display. Reports auto-expire after 14 days (free) or 90 days (paid).
+        <br />
+        <strong>Billing &amp; Support:</strong> Questions about early access, Launch Pack, or Pro? Email <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>.
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

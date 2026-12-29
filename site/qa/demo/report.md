@@ -1,279 +1,95 @@
 # Launch Click-Through QA Report
 
-- **Target URL:** http://127.0.0.1:40005/
-- **Verdict:** Blocked
-- **Readiness Score:** 0/100
-- **Scanned At:** 2026-12-29T10:01:28.716Z
-- **Findings:** 2 Critical · 5 High · 0 Medium · 0 Low
+- **Target URL:** https://jamesjz.com/1099/
+- **Scanned At:** 2026-12-29T11:58:47.611Z
+- **Verdict:** Ready to Launch (Score: 86/100)
+- **Summary:** 0 critical · 0 high · 2 medium · 0 low
 
-## Issues Found
+## Critical Funnel Trace
 
-### 1. [Critical] Form Submission Failure — Form submission failed with HTTP 500
+- Hop 0 [OK] **Landing Page** -> https://jamesjz.com/1099/ (HTTP 200: Entry point loaded)
 
-**Impact:** Users trying to submit this form hit a server/API error and their submission is lost.
+## Findings
 
-- URL: http://127.0.0.1:40005/api/submit
-- HTTP Status: 500
-- Selector: `#waitlist-form`
-- Details: POST http://127.0.0.1:40005/api/submit returned HTTP 500 after submitting benign test data.
+### 1. [MEDIUM] Missing og:image / twitter:image for launch share cards
 
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
+**Impact:** Posting your URL on X, Product Hunt, Reddit, or Slack renders a bare text link with no preview image.
+
+- URL: https://jamesjz.com/1099/
+- Selector: `meta[property="og:image"]`
+- Details: Add an absolute https:// og:image (1200x630 PNG/JPG) and twitter:card=summary_large_image.
+
+<details><summary>IDE Fix Prompt (Cursor)</summary>
 
 ```text
-Fix this Critical Form Submission Failure found during pre-launch click-through QA on http://127.0.0.1:40005/:
+Fix this medium Social / Launch-Card Meta found during pre-launch click-through QA on https://jamesjz.com/1099/:
 
-**Issue:** Form submission failed with HTTP 500
-**User Impact:** Users trying to submit this form hit a server/API error and their submission is lost.
+**Issue:** Missing og:image / twitter:image for launch share cards
+**User Impact:** Posting your URL on X, Product Hunt, Reddit, or Slack renders a bare text link with no preview image.
 
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/api/submit
-- HTTP Status: 500
-- Selector: `#waitlist-form`
-- Details: POST http://127.0.0.1:40005/api/submit returned HTTP 500 after submitting benign test data.
+**Observed Trace & Evidence:**
+- URL: https://jamesjz.com/1099/
+- Selector: `meta[property="og:image"]`
+- Details: Add an absolute https:// og:image (1200x630 PNG/JPG) and twitter:card=summary_large_image.
 
 **Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: Submitting valid form input returns HTTP 2xx with a clear confirmation state, and invalid/empty input shows clear inline validation without a 500 or uncaught JS error.
+1. Locate the component, route, or API handler matching the selector/URL above.
+2. Apply a minimal, production-safe fix (do not swallow errors silently).
+3. Verify acceptance criteria: The page includes a product-specific <title>, <meta name='description'>, working favicon, and HTTP 200 og:image (1200x630) + twitter:card=summary_large_image.
 ```
 </details>
 
-### 2. [Critical] Unauthenticated Internal / Admin Route — Internal/admin route /admin is accessible without login
+### 2. [MEDIUM] Primary mobile CTA "Upload 2026 Contractor CSV" sits below the 844px fold
 
-**Impact:** Logged-out visitors can open this internal admin page directly without authentication or role checks.
+**Impact:** First-time mobile visitors see no clear action button without scrolling, hurting landing conversion.
 
-- URL: http://127.0.0.1:40005/admin
-- HTTP Status: 200
-- Details: HTTP 200 (distinct from nonexistent-route baseline 404). Page title: "Admin Dashboard — Internal Panel". Matched admin UI indicator: \badmin\s+(panel|dashboard|console|portal|controls|settings|area)\b.
-
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
-
-```text
-Fix this Critical Unauthenticated Internal / Admin Route found during pre-launch click-through QA on http://127.0.0.1:40005/:
-
-**Issue:** Internal/admin route /admin is accessible without login
-**User Impact:** Logged-out visitors can open this internal admin page directly without authentication or role checks.
-
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/admin
-- HTTP Status: 200
-- Details: HTTP 200 (distinct from nonexistent-route baseline 404). Page title: "Admin Dashboard — Internal Panel". Matched admin UI indicator: \badmin\s+(panel|dashboard|console|portal|controls|settings|area)\b.
-
-**Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: Unauthenticated requests to internal/admin routes and APIs are rejected server-side (HTTP 401/403 or redirect to /login) and never render admin UI or private records without a valid session + role check.
-```
-</details>
-
-### 3. [High] Console / Runtime Error — Console error during initial page load: Analytics initialization failed: missing API key
-
-**Impact:** JavaScript runtime errors can freeze interactive components, break state updates, or leave users stuck on a blank/broken screen.
-
-- URL: http://127.0.0.1:40005/
-- Error: Analytics initialization failed: missing API key
-- Details: Captured via console.error during initial page load.
-
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
-
-```text
-Fix this High Console / Runtime Error found during pre-launch click-through QA on http://127.0.0.1:40005/:
-
-**Issue:** Console error during initial page load: Analytics initialization failed: missing API key
-**User Impact:** JavaScript runtime errors can freeze interactive components, break state updates, or leave users stuck on a blank/broken screen.
-
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/
-- Error: Analytics initialization failed: missing API key
-- Details: Captured via console.error during initial page load.
-
-**Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: Loading and interacting with the page produces zero uncaught exceptions, console.error logs, or failed 4xx/5xx asset/API requests.
-```
-</details>
-
-### 4. [High] Console / Runtime Error — Uncaught JS error during initial page load: Cannot read properties of null (reading 'mount')
-
-**Impact:** JavaScript runtime errors can freeze interactive components, break state updates, or leave users stuck on a blank/broken screen.
-
-- URL: http://127.0.0.1:40005/
-- Error: Cannot read properties of null (reading 'mount') (TypeError: Cannot read properties of null (reading 'mount') |     at http://127.0.0.1:40005/:88:20)
-- Details: Captured via pageerror during initial page load.
-
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
-
-```text
-Fix this High Console / Runtime Error found during pre-launch click-through QA on http://127.0.0.1:40005/:
-
-**Issue:** Uncaught JS error during initial page load: Cannot read properties of null (reading 'mount')
-**User Impact:** JavaScript runtime errors can freeze interactive components, break state updates, or leave users stuck on a blank/broken screen.
-
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/
-- Error: Cannot read properties of null (reading 'mount') (TypeError: Cannot read properties of null (reading 'mount') |     at http://127.0.0.1:40005/:88:20)
-- Details: Captured via pageerror during initial page load.
-
-**Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: Loading and interacting with the page produces zero uncaught exceptions, console.error logs, or failed 4xx/5xx asset/API requests.
-```
-</details>
-
-### 5. [High] Broken Link — Broken link "Pricing Docs" returns HTTP 404
-
-**Impact:** Users clicking this link hit a dead end instead of the intended page.
-
-- URL: http://127.0.0.1:40005/broken-page
-- HTTP Status: 404
-- Link Text: "Pricing Docs"
-- Details: Same-origin internal link
-
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
-
-```text
-Fix this High Broken Link found during pre-launch click-through QA on http://127.0.0.1:40005/:
-
-**Issue:** Broken link "Pricing Docs" returns HTTP 404
-**User Impact:** Users clicking this link hit a dead end instead of the intended page.
-
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/broken-page
-- HTTP Status: 404
-- Link Text: "Pricing Docs"
-- Details: Same-origin internal link
-
-**Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: The link resolves to a valid HTTP 200 page (or is updated/removed if the route no longer exists) with no 4xx/5xx response.
-```
-</details>
-
-### 6. [High] Dead Button — Dead button: "Start Free Trial" does nothing when clicked
-
-**Impact:** First-time users clicking this button see zero navigation, zero modal/UI change, and zero network activity — a classic vibe-coded launch breaker.
-
-- URL: http://127.0.0.1:40005/
-- Selector: `#dead-cta`
-- Button Label: "Start Free Trial"
-- Details: No URL change, no DOM/ARIA/modal mutation, no network request, and no input focus change within 350ms.
-
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
-
-```text
-Fix this High Dead Button found during pre-launch click-through QA on http://127.0.0.1:40005/:
-
-**Issue:** Dead button: "Start Free Trial" does nothing when clicked
-**User Impact:** First-time users clicking this button see zero navigation, zero modal/UI change, and zero network activity — a classic vibe-coded launch breaker.
-
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/
-- Selector: `#dead-cta`
-- Button Label: "Start Free Trial"
-- Details: No URL change, no DOM/ARIA/modal mutation, no network request, and no input focus change within 350ms.
-
-**Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: Clicking the button triggers its intended action (navigation, modal/state change, or API request with visible user feedback) and produces zero console errors.
-```
-</details>
-
-### 7. [High] Mobile Layout Overflow — Mobile horizontal layout overflow (+288px past 390px viewport)
-
-**Impact:** Phone users see a broken side-scrolling layout where content or buttons bleed off the right edge of the screen.
-
-- URL: http://127.0.0.1:40005/
-- Selector: `div.wide-promo-banner`
+- URL: https://jamesjz.com/1099/
+- Selector: `button.inline-flex.cursor-pointer`
+- Button Label: "Upload 2026 Contractor CSV"
 - Viewport: 390x844
-- Horizontal Overflow: +288px (scrollWidth 678px vs viewport 390px)
-- Offending Elements: div.wide-promo-banner (654px)
-- Details: scrollWidth=678px vs innerWidth=390px.
+- Details: CTA vertical bounds: top 833px, bottom 873px (viewport height 844px).
 
-<details><summary>Copy-paste Cursor Fix Prompt</summary>
+<details><summary>IDE Fix Prompt (Cursor)</summary>
 
 ```text
-Fix this High Mobile Layout Overflow found during pre-launch click-through QA on http://127.0.0.1:40005/:
+Fix this medium Mobile Tap / Above-the-Fold UX found during pre-launch click-through QA on https://jamesjz.com/1099/:
 
-**Issue:** Mobile horizontal layout overflow (+288px past 390px viewport)
-**User Impact:** Phone users see a broken side-scrolling layout where content or buttons bleed off the right edge of the screen.
+**Issue:** Primary mobile CTA "Upload 2026 Contractor CSV" sits below the 844px fold
+**User Impact:** First-time mobile visitors see no clear action button without scrolling, hurting landing conversion.
 
-**Observed Evidence:**
-- URL: http://127.0.0.1:40005/
-- Selector: `div.wide-promo-banner`
+**Observed Trace & Evidence:**
+- URL: https://jamesjz.com/1099/
+- Selector: `button.inline-flex.cursor-pointer`
+- Button Label: "Upload 2026 Contractor CSV"
 - Viewport: 390x844
-- Horizontal Overflow: +288px (scrollWidth 678px vs viewport 390px)
-- Offending Elements: div.wide-promo-banner (654px)
-- Details: scrollWidth=678px vs innerWidth=390px.
+- Details: CTA vertical bounds: top 833px, bottom 873px (viewport height 844px).
 
 **Instructions:**
-1. Search the codebase for the component, route, or API handler matching the selector/URL above.
-2. Identify the root cause and apply a minimal, production-safe fix (do not hide errors silently).
-3. Verify acceptance criteria: At 390x844 mobile viewport, document.documentElement.scrollWidth <= window.innerWidth (zero horizontal scroll) and primary CTAs fit cleanly inside the viewport with >= 44px tap targets.
+1. Locate the component, route, or API handler matching the selector/URL above.
+2. Apply a minimal, production-safe fix (do not swallow errors silently).
+3. Verify acceptance criteria: At 390x844 mobile viewport, primary CTAs sit above the fold, are not overlapped by sticky headers or banners, and meet >= 44x44px tap target size.
 ```
 </details>
 
-## Bundled Fix Prompt (Cursor)
+## Fix-All Prompt (Cursor)
 
 ```text
-Fix the following 7 pre-launch QA issues detected on http://127.0.0.1:40005/ (Readiness Score: 0/100, Verdict: Blocked).
-Work through them in priority order (Critical -> High -> Medium), inspect the matching files, and verify each fix cleanly.
+Fix all 2 issues found during pre-launch click-through QA on https://jamesjz.com/1099/.
+Work through them in priority order (critical -> high -> medium -> low), keeping edits minimal and verifiable.
 
-### 1. [Critical] Form Submission Failure: Form submission failed with HTTP 500
-- Impact: Users trying to submit this form hit a server/API error and their submission is lost.
-- URL: http://127.0.0.1:40005/api/submit
-- HTTP Status: 500
-- Selector: `#waitlist-form`
-- Details: POST http://127.0.0.1:40005/api/submit returned HTTP 500 after submitting benign test data.
-- Acceptance Criteria: Submitting valid form input returns HTTP 2xx with a clear confirmation state, and invalid/empty input shows clear inline validation without a 500 or uncaught JS error.
+### 1. [MEDIUM] Social / Launch-Card Meta: Missing og:image / twitter:image for launch share cards
+- URL: https://jamesjz.com/1099/
+- Selector: `meta[property="og:image"]`
+- Details: Add an absolute https:// og:image (1200x630 PNG/JPG) and twitter:card=summary_large_image.
+- Acceptance Criteria: The page includes a product-specific <title>, <meta name='description'>, working favicon, and HTTP 200 og:image (1200x630) + twitter:card=summary_large_image.
 
-### 2. [Critical] Unauthenticated Internal / Admin Route: Internal/admin route /admin is accessible without login
-- Impact: Logged-out visitors can open this internal admin page directly without authentication or role checks.
-- URL: http://127.0.0.1:40005/admin
-- HTTP Status: 200
-- Details: HTTP 200 (distinct from nonexistent-route baseline 404). Page title: "Admin Dashboard — Internal Panel". Matched admin UI indicator: \badmin\s+(panel|dashboard|console|portal|controls|settings|area)\b.
-- Acceptance Criteria: Unauthenticated requests to internal/admin routes and APIs are rejected server-side (HTTP 401/403 or redirect to /login) and never render admin UI or private records without a valid session + role check.
-
-### 3. [High] Console / Runtime Error: Console error during initial page load: Analytics initialization failed: missing API key
-- Impact: JavaScript runtime errors can freeze interactive components, break state updates, or leave users stuck on a blank/broken screen.
-- URL: http://127.0.0.1:40005/
-- Error: Analytics initialization failed: missing API key
-- Details: Captured via console.error during initial page load.
-- Acceptance Criteria: Loading and interacting with the page produces zero uncaught exceptions, console.error logs, or failed 4xx/5xx asset/API requests.
-
-### 4. [High] Console / Runtime Error: Uncaught JS error during initial page load: Cannot read properties of null (reading 'mount')
-- Impact: JavaScript runtime errors can freeze interactive components, break state updates, or leave users stuck on a blank/broken screen.
-- URL: http://127.0.0.1:40005/
-- Error: Cannot read properties of null (reading 'mount') (TypeError: Cannot read properties of null (reading 'mount') |     at http://127.0.0.1:40005/:88:20)
-- Details: Captured via pageerror during initial page load.
-- Acceptance Criteria: Loading and interacting with the page produces zero uncaught exceptions, console.error logs, or failed 4xx/5xx asset/API requests.
-
-### 5. [High] Broken Link: Broken link "Pricing Docs" returns HTTP 404
-- Impact: Users clicking this link hit a dead end instead of the intended page.
-- URL: http://127.0.0.1:40005/broken-page
-- HTTP Status: 404
-- Link Text: "Pricing Docs"
-- Details: Same-origin internal link
-- Acceptance Criteria: The link resolves to a valid HTTP 200 page (or is updated/removed if the route no longer exists) with no 4xx/5xx response.
-
-### 6. [High] Dead Button: Dead button: "Start Free Trial" does nothing when clicked
-- Impact: First-time users clicking this button see zero navigation, zero modal/UI change, and zero network activity — a classic vibe-coded launch breaker.
-- URL: http://127.0.0.1:40005/
-- Selector: `#dead-cta`
-- Button Label: "Start Free Trial"
-- Details: No URL change, no DOM/ARIA/modal mutation, no network request, and no input focus change within 350ms.
-- Acceptance Criteria: Clicking the button triggers its intended action (navigation, modal/state change, or API request with visible user feedback) and produces zero console errors.
-
-### 7. [High] Mobile Layout Overflow: Mobile horizontal layout overflow (+288px past 390px viewport)
-- Impact: Phone users see a broken side-scrolling layout where content or buttons bleed off the right edge of the screen.
-- URL: http://127.0.0.1:40005/
-- Selector: `div.wide-promo-banner`
+### 2. [MEDIUM] Mobile Tap / Above-the-Fold UX: Primary mobile CTA "Upload 2026 Contractor CSV" sits below the 844px fold
+- URL: https://jamesjz.com/1099/
+- Selector: `button.inline-flex.cursor-pointer`
+- Button Label: "Upload 2026 Contractor CSV"
 - Viewport: 390x844
-- Horizontal Overflow: +288px (scrollWidth 678px vs viewport 390px)
-- Offending Elements: div.wide-promo-banner (654px)
-- Details: scrollWidth=678px vs innerWidth=390px.
-- Acceptance Criteria: At 390x844 mobile viewport, document.documentElement.scrollWidth <= window.innerWidth (zero horizontal scroll) and primary CTAs fit cleanly inside the viewport with >= 44px tap targets.
+- Details: CTA vertical bounds: top 833px, bottom 873px (viewport height 844px).
+- Acceptance Criteria: At 390x844 mobile viewport, primary CTAs sit above the fold, are not overlapped by sticky headers or banners, and meet >= 44x44px tap target size.
+
+After fixing all items, summarize each changed file and how to verify on desktop (1440x900) and mobile (390x844).
 ```

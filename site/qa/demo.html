@@ -3,74 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual QA Report — Launch Click-Through QA</title>
+  <title>Sample QA Report — Launch Click-Through QA</title>
+  <meta name="description" content="Explore a real v2 desktop + mobile click-through QA report with annotated screenshots, funnel trace, social card previews, Actions Performed log, and copy-paste IDE Fix Packets." />
+  <link rel="canonical" href="https://jamesjz.com/qa/demo.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Launch Click-Through QA" />
+  <meta property="og:title" content="Sample QA Report: Launch Click-Through QA" />
+  <meta property="og:description" content="See a real v2 desktop + mobile click-through QA report with annotated screenshots, social card previews, and copy-paste IDE Fix Packets." />
+  <meta property="og:url" content="https://jamesjz.com/qa/demo.html" />
+  <meta property="og:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Launch Click-Through QA sample report share card." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sample QA Report: Launch Click-Through QA" />
+  <meta name="twitter:description" content="Real v2 desktop + mobile click-through QA report with annotated screenshots and copy-paste IDE Fix Packets." />
+  <meta name="twitter:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <meta name="twitter:image:alt" content="Launch Click-Through QA sample report share card." />
+
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="./index.html">
         <span class="brand-mark">QA</span>
         <span>Launch Click-Through QA</span>
       </a>
       <nav class="nav-links">
-        <a href="./">← New Scan</a>
-        <a href="./#recent">Your Scans</a>
-        <a href="./#pricing">Pricing</a>
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#checks">What it checks</a>
+        <a href="./index.html#pricing">Pricing</a>
       </nav>
     </div>
   </header>
 
-  <main class="container" id="reportMain">
-    <div id="loadingState" class="card" style="margin-top:32px; color:var(--text-muted);">
-      Loading QA report…
+  <main class="container">
+    <div id="loadingState" class="card" style="margin:36px 0; text-align:center;">
+      Loading interactive v2 sample report…
     </div>
+    <div id="errorState" class="error-banner hidden" style="margin:36px 0;"></div>
 
-    <div id="errorState" class="error-banner hidden" style="max-width:100%; margin-top:32px;"></div>
-
-    <div id="reportContent" class="hidden">
-      <div id="demoNotice" class="card hidden" style="margin-top:24px; border-color:var(--accent);"><strong>Demo fixture report.</strong> This static sample was generated from our local demo app with intentional bugs.</div>
-      <!-- Top Summary Card -->
-      <section class="card report-hero">
-        <div style="flex:1 1 480px;">
-          <div class="score-block">
-            <div class="score-ring" id="scoreRing">
-              <span class="num" id="scoreNum">--</span>
-              <span class="den">/ 100</span>
+    <div id="reportRoot" class="hidden">
+      <section class="report-hero">
+        <div class="report-head-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+              <span id="verdictBadge" class="badge"></span>
+              <span class="badge badge-low">Real HTTPS v2 Sample Scan</span>
+              <span id="metaTime" style="font-size:12px; color:var(--text-dim);"></span>
             </div>
-            <div>
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
-                <span id="verdictBadge" class="badge badge-neutral">Verdict</span>
-                <span id="scannedAtLabel" style="font-size:12px; color:var(--text-dim);"></span>
-              </div>
-              <h1 style="margin:0; font-size:22px; word-break:break-all;" id="targetUrlHeading"></h1>
-              <div id="scanStatsLine" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></div>
-            </div>
+            <h1 id="targetTitle" class="report-url" style="margin:0; font-size:22px;"></h1>
+            <div id="metricsLine" style="margin-top:8px; font-size:13px; color:var(--text-muted);"></div>
           </div>
 
-          <div class="severity-strip" id="severityStrip"></div>
+          <div class="score-pill">
+            <div class="score-ring" id="scoreRing">0</div>
+            <div>
+              <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em;">Readiness</div>
+              <div style="font-size:14px; font-weight:700;" id="scoreLabel">Score / 100</div>
+            </div>
+          </div>
         </div>
 
         <div class="report-actions">
-          <button id="copyAllFixesBtn" class="btn btn-primary btn-sm" type="button">
-            Copy All Fixes Prompt
-          </button>
-          <button id="copyShareBtn" class="btn btn-secondary btn-sm" type="button">
-            Copy Share Link
-          </button>
-          <button id="exportJsonBtn" class="btn btn-ghost btn-sm" type="button">
-            Export JSON
-          </button>
-          <a id="exportMdBtn" class="btn btn-ghost btn-sm" href="#">
-            Export Markdown
-          </a>
+          <button id="copyAllPromptBtn" class="btn btn-primary btn-sm" type="button">Copy Fix-All Prompt</button>
+          <button id="copyLinkBtn" class="btn btn-secondary btn-sm" type="button">Copy Sample Link</button>
+          <span class="badge badge-neutral" title="White-label Client Sign-Off PDF export is available in live scans">White-label PDF export available in live scans</span>
+          <a class="btn btn-secondary btn-sm" href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20Early%20Access">Request Live Scan Access</a>
         </div>
       </section>
 
-      <!-- Side-by-side Desktop & Mobile Screenshots -->
-      <section style="margin-top:26px;">
-        <h2 class="section-title" style="font-size:18px;">Desktop &amp; Mobile Screenshots</h2>
+      <section class="summary-strip" id="summaryStrip"></section>
+
+      <section id="funnelSection" class="section hidden" style="margin-top:24px;">
+        <h2 class="section-title" style="font-size:18px; margin-bottom:10px;">Critical Funnel Trace (Landing → Pricing → Checkout)</h2>
+        <div id="funnelList" class="funnel-trace-list"></div>
+      </section>
+
+      <section class="section" style="margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h2 class="section-title" style="font-size:18px; margin:0;">Captured Viewports</h2>
+          <div class="tabs" id="shotModeTabs" role="tablist">
+            <button class="tab-btn active" type="button" data-shot-mode="annotated">Annotated</button>
+            <button class="tab-btn" type="button" data-shot-mode="clean">Clean</button>
+          </div>
+        </div>
         <div class="screenshots-grid">
           <div class="shot-card">
             <div class="shot-head">
@@ -78,7 +99,7 @@
               <span>1440 × 900 · Click to zoom</span>
             </div>
             <div class="shot-img-wrap" id="desktopShotWrap">
-              <img id="desktopImg" alt="Desktop screenshot" />
+              <img id="desktopImg" alt="Desktop viewport screenshot" />
             </div>
           </div>
           <div class="shot-card">
@@ -87,20 +108,39 @@
               <span>390 × 844 · Click to zoom</span>
             </div>
             <div class="shot-img-wrap" id="mobileShotWrap">
-              <img id="mobileImg" alt="Mobile screenshot" />
+              <img id="mobileImg" alt="Mobile viewport screenshot" />
             </div>
+          </div>
+        </div>
+        <div id="annotationLegend" class="legend-strip hidden"></div>
+      </section>
+
+      <section id="socialSection" class="section hidden" style="margin-top:24px;">
+        <h2 class="section-title" style="font-size:18px; margin-bottom:10px;">Live Social &amp; Launch-Card Previews</h2>
+        <div id="socialGrid" class="social-preview-grid"></div>
+      </section>
+
+      <section class="section" style="margin-top:24px;">
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="section-title" style="font-size:16px; margin:0 0 10px;">Actions Actually Performed</h2>
+            <div id="actionsPerformedBox" class="audit-log-box"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-title" style="font-size:16px; margin:0 0 10px;">What Was Not Tested (Safety Boundaries)</h2>
+            <ul id="notTestedList" class="not-tested-ul"></ul>
           </div>
         </div>
       </section>
 
-      <!-- AI Tool Tabs + Filters -->
       <section class="toolbar">
         <div>
-          <div style="font-size:12px; color:var(--text-dim); margin-bottom:6px;">AI Fix Prompt Format:</div>
+          <div style="font-size:12px; color:var(--text-dim); margin-bottom:6px;">IDE Fix Packet Format:</div>
           <div class="tabs" id="toolTabs" role="tablist">
             <button class="tab-btn active" type="button" data-tool="cursor">Cursor</button>
             <button class="tab-btn" type="button" data-tool="lovable">Lovable</button>
-            <button class="tab-btn" type="button" data-tool="v0_bolt">v0 / Bolt</button>
+            <button class="tab-btn" type="button" data-tool="bolt">Bolt</button>
+            <button class="tab-btn" type="button" data-tool="claude_code">Claude Code</button>
           </div>
         </div>
 
@@ -110,19 +150,18 @@
         </div>
       </section>
 
-      <!-- Issues List -->
       <section id="issuesList" class="issues-list"></section>
 
       <footer class="site-footer">
-        <span>Scanned with Launch Click-Through QA</span>
-        <a href="./">Run another scan →</a>
+        <span>Real v2 HTTPS sample generated by Launch Click-Through QA</span>
+        <a href="./index.html">← Back to Overview</a>
       </footer>
     </div>
   </main>
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <img id="lightboxImg" class="lightbox-img" alt="Zoomed screenshot" />
+  <!-- Lightbox (empty container until opened — zero broken empty-src <img> in DOM) -->
+  <div id="lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Zoomed screenshot">
+    <div id="lightboxBody" class="lightbox-body"></div>
   </div>
 
   <script src="./report.js"></script>

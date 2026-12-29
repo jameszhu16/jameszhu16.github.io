@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRS IRIS CSV Upload Errors: 1099-NEC Rejection Fix Guide</title>
+<meta name="description" content="IRIS rejected your 1099-NEC CSV? Fix periods, TIN and ZIP formats, $0.00 blanks, Excel scientific notation, and 100-row limits (Pub. 5717).">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jamesjz.com/1099/iris-csv-errors/">
+<link rel="icon" href="/1099/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IRS IRIS CSV Upload Errors: 1099-NEC Rejection Fix Guide">
+<meta property="og:description" content="IRIS rejected your 1099-NEC CSV? Fix periods, TIN and ZIP formats, $0.00 blanks, Excel scientific notation, and 100-row limits (Pub. 5717).">
+<meta property="og:url" content="https://jamesjz.com/1099/iris-csv-errors/">
+<meta property="og:image" content="https://jamesjz.com/1099/og-1099.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1099-NEC Season Kit — 2026 Tax Year, due Feb 1, 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IRS IRIS CSV Upload Errors: 1099-NEC Rejection Fix Guide">
+<meta name="twitter:description" content="IRIS rejected your 1099-NEC CSV? Fix periods, TIN and ZIP formats, $0.00 blanks, Excel scientific notation, and 100-row limits (Pub. 5717).">
+<meta name="twitter:image" content="https://jamesjz.com/1099/og-1099.png">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--indigo:#4f46e5;--indigo-d:#4338ca}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:#3730a3}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-weight:800;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4338ca}
+h1{font-size:28px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 8px}
+h3{font-size:16px;margin:18px 0 6px}
+p,li{color:#1e293b}
+.lead{color:var(--muted)}
+.answer,.bridge,.bottom{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.answer{border-color:#c7d2fe;background:linear-gradient(180deg,#eef2ff,#fff)}
+.btn{display:inline-block;background:var(--indigo);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;margin-top:8px}
+.btn:hover{background:var(--indigo-d)}
+.sub{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:10px 0 6px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.scroll{overflow-x:auto}
+.swipe-hint{display:none;margin:8px 0 0;font-size:12px;color:#64748b}
+@media (max-width: 768px){.swipe-hint{display:block}}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.cols{display:grid;gap:12px}
+@media(min-width:720px){.cols{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+@media(max-width:480px){h1{font-size:24px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I still file 1099s through FIRE?","acceptedAnswer":{"@type":"Answer","text":"No. IRS stopped accepting FIRE submissions after the November 19, 2026 maintenance window. Electronic information returns for the 2027 filing season go through IRIS."}},{"@type":"Question","name":"Can I use my FIRE TCC in IRIS?","acceptedAnswer":{"@type":"Answer","text":"No. A Transmitter Control Code issued for FIRE cannot be used in IRIS. IRS says IRIS TCC processing may take up to 45 days."}},{"@type":"Question","name":"How many 1099s can one IRIS CSV hold?","acceptedAnswer":{"@type":"Answer","text":"Pub. 5717 allows up to 250 records per CSV file, not counting the header. IRIS accepts up to 100 forms per submission, so split files at 100 rows."}},{"@type":"Question","name":"Why does IRIS show only one error at a time?","acceptedAnswer":{"@type":"Answer","text":"IRIS reports file-level errors one at a time and field-level errors all at once. Fix the known formatting traps before you upload."}},{"@type":"Question","name":"Which template does 1099-NEC Season Kit export?","acceptedAnswer":{"@type":"Answer","text":"It exports the published TY2025 54-column IRIS 1099-NEC layout with Tax Year set to 2026, and flags Box 1a and the new Boxes 1b–1d for review until the TY2026 CSV template is compared inside IRIS."}}]},{"@type":"HowTo","name":"Pre-upload checklist for an IRS IRIS 1099-NEC CSV","step":[{"@type":"HowToStep","text":"Use the correct IRS template for the tax year and form type."},{"@type":"HowToStep","text":"Leave the header row unchanged."},{"@type":"HowToStep","text":"Keep each file to 100 rows or fewer."},{"@type":"HowToStep","text":"Remove periods from names and addresses."},{"@type":"HowToStep","text":"Write TINs with dashes."},{"@type":"HowToStep","text":"Use digits only in ZIP codes."},{"@type":"HowToStep","text":"Leave unused money cells empty."},{"@type":"HowToStep","text":"Save as CSV UTF-8."},{"@type":"HowToStep","text":"Do not re-save the file in Excel."},{"@type":"HowToStep","text":"Use an IRIS TCC, not a FIRE TCC."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1099-NEC Season Kit","item":"https://jamesjz.com/1099/"},{"@type":"ListItem","position":2,"name":"IRIS CSV Error Fix Guide","item":"https://jamesjz.com/1099/iris-csv-errors/"}]}]}</script>
+</head><body><div class="wrap"><header class="top">
+<a class="brand" href="https://jamesjz.com/1099/">1099-NEC Season Kit</a>
+<nav>
+<a href="https://jamesjz.com/1099/2026-2000-threshold/">2026 $2,000 threshold</a>
+<a href="https://jamesjz.com/1099/iris-csv-errors/">IRIS CSV errors</a>
+<a href="https://jamesjz.com/1099/quickbooks-paypal-wave-to-iris/">QuickBooks / PayPal / Wave</a>
+</nav>
+</header>
+<p class="kicker">IRS IRIS · Pub. 5717</p>
+<h1>IRS IRIS CSV upload rejected? A field-by-field fix dictionary for 1099-NEC files</h1>
+<p class="lead">IRIS reports file-level errors one at a time and field-level errors all at once (Pub. 5717 §3.5.3.2). Fix the known formatting traps before you upload.</p>
+<div class="answer">
+<a class="btn" href="https://jamesjz.com/1099/">Check my CSV for IRIS formatting problems</a>
+<p class="sub">Upload your CSV to see the 2026 check free. The $19 Season Pass shows row-by-row IRIS formatting fixes — all in your browser.</p>
+</div>
+<p><a href="https://jamesjz.com/1099/2026-2000-threshold/">Not sure who needs a 1099-NEC in 2026? See the $2,000 threshold guide.</a></p>
+
+<h2>FIRE is closed: what changed for the 2027 filing season</h2>
+<p>IRS stopped accepting FIRE submissions after the November 19, 2026 maintenance window. From January 1, 2027, electronic information returns go through IRIS. A FIRE TCC cannot be used in IRIS, and IRIS TCC processing may take up to 45 days.</p>
+<p>The IRIS portal is free. It accepts up to 100 returns at a time, by manual entry or CSV upload, and you can download payee copies after acceptance.</p>
+
+<h2>IRIS CSV file rules and limits</h2>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Tax year and form type</td><td>One tax year and one form type per file</td></tr>
+<tr><td>Template</td><td>Use only the IRS-provided CSV template</td></tr>
+<tr><td>Records per file</td><td>Up to 250 records per CSV file, header not included</td></tr>
+<tr><td>Forms per submission</td><td>Up to 100 forms per submission</td></tr>
+<tr><td>File format</td><td>Save as CSV UTF-8 (Comma delimited)</td></tr>
+<tr><td>Cell format</td><td>Format cells as Text</td></tr>
+<tr><td>Template reuse</td><td>Do not copy and paste into the template; use a new template each time</td></tr>
+</tbody></table></div>
+<p>A 250-row file can exceed the 100-forms-per-submission limit, so split at 100 rows.</p>
+
+<h2>Error fix dictionary (field by field)</h2>
+<p class="swipe-hint">Swipe table →</p>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>What IRIS expects</th><th>Common cause</th><th>Fix</th><th>Before → after</th></tr></thead>
+<tbody>
+<tr><td>Business / recipient name</td><td>No periods in name lines; business name line 1 max 40 characters</td><td>“Acme LLC.”, “J. Smith Co.”</td><td>Remove periods</td><td>Acme LLC. → Acme LLC</td></tr>
+<tr><td>Address lines</td><td>No periods or “#”; address line 2 in its own column</td><td>“12 Main St., Ste. #4”</td><td>Remove periods and “#”, split line 2</td><td>12 Main St., Ste. #4 → 12 Main St / Ste 4</td></tr>
+<tr><td>City</td><td>Letters and spaces</td><td>“St. Louis”</td><td>Remove the period</td><td>St. Louis → St Louis</td></tr>
+<tr><td>State</td><td>2-letter uppercase code</td><td>“California”, “ca”</td><td>Convert</td><td>California → CA</td></tr>
+<tr><td>ZIP</td><td>Digits only, 5, 9, or 12 digits; keep leading zeros</td><td>“94107-1234”, “2108”</td><td>Remove the dash; restore a leading zero</td><td>94107-1234 → 941071234; 2108 → 02108</td></tr>
+<tr><td>TIN (EIN/SSN)</td><td>Dashes: EIN XX-XXXXXXX, SSN/ITIN XXX-XX-XXXX</td><td>“123456789”</td><td>Add dashes by TIN type</td><td>123456789 → 12-3456789</td></tr>
+<tr><td>Amounts</td><td>No negatives, at most 2 decimals, no $ or commas</td><td>“-2500.00”, “$2,500”</td><td>Use positive amounts and plain decimals</td><td>-2500.00 → 2500.00</td></tr>
+<tr><td>Blank money cells</td><td>Empty, not $0.00</td><td>“$0.00” in unused boxes</td><td>Clear the cell</td><td>$0.00 → empty</td></tr>
+<tr><td>Checkboxes</td><td>Y or N</td><td>TRUE/FALSE, X</td><td>Convert</td><td>TRUE → Y</td></tr>
+<tr><td>Dates</td><td>MM/DD/YYYY with a 4-digit year</td><td>1/5/26, Excel serials</td><td>Reformat</td><td>1/5/26 → 01/05/2026</td></tr>
+<tr><td>Spaces / line breaks</td><td>No leading, trailing, or double spaces</td><td>Pasted multi-line addresses</td><td>Trim and collapse</td><td>“Jane  Doe ” → “Jane Doe”</td></tr>
+<tr><td>Encoding</td><td>CSV UTF-8 (Comma delimited)</td><td>Saving as ANSI or .xlsx</td><td>Save as CSV UTF-8</td><td>—</td></tr>
+<tr><td>Commas inside fields</td><td>Quoted if kept; commas are not allowed in some name fields</td><td>“Smith, Jones &amp; Co”</td><td>Remove or quote per the template rules</td><td>—</td></tr>
+</tbody></table></div>
+<p>Pub. 5717 lists hashtags in name or address lines as a common rejection reason. The TY2025 guidelines allow “#” in business name line 1. The safest approach is to remove “#” from address lines and review names.</p>
+<div class="bridge">
+<p><strong>Upload your CSV to see which rows have periods, TIN, ZIP, or blank-cell problems — 100% in your browser, nothing uploaded.</strong></p>
+<p>Example: Acme LLC. → Acme LLC</p>
+<a class="btn" href="https://jamesjz.com/1099/">Find IRIS CSV problems in my file</a>
+</div>
+<p><a href="https://jamesjz.com/1099/quickbooks-paypal-wave-to-iris/">Starting from a QuickBooks, PayPal, or Wave export? See the prep guide.</a></p>
+
+<h2>The Excel re-open trap</h2>
+<p>Reopening a CSV in Excel and saving can strip leading zeros, turn long numbers into scientific notation, and drop text formatting. For a safe review, open the file in a text editor, or import it with Data → From Text/CSV and set the TIN and ZIP columns to Text, then save as CSV UTF-8.</p>
+
+<h2>More than 100 contractors: splitting files</h2>
+<p>Split into files of 100 rows or fewer. Repeat the exact IRS header row in each file, and use one tax year and one form type per file.</p>
+
+<h2>TY2026 watch item: Box 1a and new Boxes 1b–1d</h2>
+<p>The 2026 form renames Box 1 to Box 1a and adds Boxes 1b (cash tips), 1c (Treasury Tipped Occupation Codes), and 1d (overtime). As of December 29, 2026, the TY2026 CSV template was not publicly posted. Download the template inside IRIS and compare the headers before uploading.</p>
+
+<h2>Pre-upload checklist</h2>
+<ol>
+<li>Correct IRS template for the tax year and form type.</li>
+<li>Header row unchanged.</li>
+<li>100 rows or fewer per file.</li>
+<li>No periods in names or addresses.</li>
+<li>TINs written with dashes.</li>
+<li>ZIP codes digits only.</li>
+<li>Blank money cells left empty.</li>
+<li>Saved as CSV UTF-8.</li>
+<li>Not re-saved by Excel.</li>
+<li>TCC is an IRIS TCC.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Can I still file 1099s through FIRE?</h3><p>No. IRS stopped accepting FIRE submissions after the November 19, 2026 maintenance window. Electronic information returns for the 2027 filing season go through IRIS.</p>
+<h3>Can I use my FIRE TCC in IRIS?</h3><p>No. A Transmitter Control Code issued for FIRE cannot be used in IRIS. IRS says IRIS TCC processing may take up to 45 days.</p>
+<h3>How many 1099s can one IRIS CSV hold?</h3><p>Pub. 5717 allows up to 250 records per CSV file, not counting the header. IRIS accepts up to 100 forms per submission, so split files at 100 rows.</p>
+<h3>Why does IRIS show only one error at a time?</h3><p>IRIS reports file-level errors one at a time and field-level errors all at once. Fix the known formatting traps before you upload.</p>
+<h3>Which template does 1099-NEC Season Kit export?</h3><p>It exports the published TY2025 54-column IRIS 1099-NEC layout with Tax Year set to 2026, and flags Box 1a and the new Boxes 1b–1d for review until the TY2026 CSV template is compared inside IRIS.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>IRS Publication 5717 (Rev. 9-2026)</li>
+<li>TY2025 1099-NEC Template Formatting Guidelines</li>
+<li>irs.gov/iris and the IRS FIRE page</li>
+</ul>
+
+<div class="bottom">
+<p>$19 one-time Season Pass: Pub. 5717 cleaning, dashed TINs, auto-split at 100 rows into a ZIP, and Track1099 / Tax1099 / TaxBandits import CSVs. TY2025 54-column baseline, flagged for TY2026 Box 1a and Boxes 1b–1d.</p>
+<a class="btn" href="https://jamesjz.com/1099/">Get the cleaned IRIS CSV — $19 one-time</a>
+<p class="sub">No IRIS TCC yet? Use the cleaned Track1099, Tax1099, or TaxBandits export.</p>
+</div>
+<footer>
+<p>1099-NEC Season Kit is an independent tool, not affiliated with the IRS. This page explains general federal rules and is not tax advice. State rules differ. Last reviewed: December 29, 2026.</p>
+<p>Questions or billing issues? Email <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>.</p>
+</footer>
+</div></body></html>
