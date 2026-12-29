@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual QA Report — Launch Click-Through QA</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">QA</span>
+        <span>Launch Click-Through QA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">← New Scan</a>
+        <a href="./#recent">Your Scans</a>
+        <a href="./#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="reportMain">
+    <div id="loadingState" class="card" style="margin-top:32px; color:var(--text-muted);">
+      Loading QA report…
+    </div>
+
+    <div id="errorState" class="error-banner hidden" style="max-width:100%; margin-top:32px;"></div>
+
+    <div id="reportContent" class="hidden">
+      <div id="demoNotice" class="card hidden" style="margin-top:24px; border-color:var(--accent);"><strong>Demo fixture report.</strong> This static sample was generated from our local demo app with intentional bugs.</div>
+      <!-- Top Summary Card -->
+      <section class="card report-hero">
+        <div style="flex:1 1 480px;">
+          <div class="score-block">
+            <div class="score-ring" id="scoreRing">
+              <span class="num" id="scoreNum">--</span>
+              <span class="den">/ 100</span>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                <span id="verdictBadge" class="badge badge-neutral">Verdict</span>
+                <span id="scannedAtLabel" style="font-size:12px; color:var(--text-dim);"></span>
+              </div>
+              <h1 style="margin:0; font-size:22px; word-break:break-all;" id="targetUrlHeading"></h1>
+              <div id="scanStatsLine" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <div class="severity-strip" id="severityStrip"></div>
+        </div>
+
+        <div class="report-actions">
+          <button id="copyAllFixesBtn" class="btn btn-primary btn-sm" type="button">
+            Copy All Fixes Prompt
+          </button>
+          <button id="copyShareBtn" class="btn btn-secondary btn-sm" type="button">
+            Copy Share Link
+          </button>
+          <button id="exportJsonBtn" class="btn btn-ghost btn-sm" type="button">
+            Export JSON
+          </button>
+          <a id="exportMdBtn" class="btn btn-ghost btn-sm" href="#">
+            Export Markdown
+          </a>
+        </div>
+      </section>
+
+      <!-- Side-by-side Desktop & Mobile Screenshots -->
+      <section style="margin-top:26px;">
+        <h2 class="section-title" style="font-size:18px;">Desktop &amp; Mobile Screenshots</h2>
+        <div class="screenshots-grid">
+          <div class="shot-card">
+            <div class="shot-head">
+              <strong>Desktop Viewport</strong>
+              <span>1440 × 900 · Click to zoom</span>
+            </div>
+            <div class="shot-img-wrap" id="desktopShotWrap">
+              <img id="desktopImg" alt="Desktop screenshot" />
+            </div>
+          </div>
+          <div class="shot-card">
+            <div class="shot-head">
+              <strong>Mobile Viewport</strong>
+              <span>390 × 844 · Click to zoom</span>
+            </div>
+            <div class="shot-img-wrap" id="mobileShotWrap">
+              <img id="mobileImg" alt="Mobile screenshot" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Tool Tabs + Filters -->
+      <section class="toolbar">
+        <div>
+          <div style="font-size:12px; color:var(--text-dim); margin-bottom:6px;">AI Fix Prompt Format:</div>
+          <div class="tabs" id="toolTabs" role="tablist">
+            <button class="tab-btn active" type="button" data-tool="cursor">Cursor</button>
+            <button class="tab-btn" type="button" data-tool="lovable">Lovable</button>
+            <button class="tab-btn" type="button" data-tool="v0_bolt">v0 / Bolt</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px; color:var(--text-dim); margin-bottom:6px;">Filter Findings:</div>
+          <div class="filter-bar" id="filterBar"></div>
+        </div>
+      </section>
+
+      <!-- Issues List -->
+      <section id="issuesList" class="issues-list"></section>
+
+      <footer class="site-footer">
+        <span>Scanned with Launch Click-Through QA</span>
+        <a href="./">Run another scan →</a>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed screenshot" />
+  </div>
+
+  <script src="./report.js"></script>
+</body>
+</html>
