@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launch Click-Through QA — Drop your URL, see what breaks</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">QA</span>
+        <span>Launch Click-Through QA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#checks">What it checks</a>
+        <a href="./demo.html">Demo Report</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Built for Cursor · Lovable · v0 · Bolt · Replit</div>
+      <h1>Drop your URL. See what breaks before users do.</h1>
+      <p class="subtitle">
+        No test scripts. No CI setup. Paste your deployed app URL and get a desktop + mobile first-time-user click-through report with screenshots and copy-paste AI fix prompts in under a minute.
+      </p>
+
+      <p style="margin:0 0 20px;"><a class="btn btn-secondary" href="./demo.html">View Demo Report</a></p>
+
+      <div class="scan-box">
+        <form id="scanForm" class="scan-form" novalidate>
+          <input
+            id="urlInput"
+            class="scan-input"
+            type="url"
+            placeholder="https://myapp.vercel.app"
+            autocomplete="url"
+            required
+          />
+          <button id="scanBtn" class="btn btn-primary" type="submit" disabled>
+            Run Click-Through QA
+          </button>
+          <div class="permission-check">
+            <label for="authorizedInput">
+              <input id="authorizedInput" name="authorized" type="checkbox" required aria-describedby="permissionMessage" />
+              <span>I own or have permission to scan this URL</span>
+            </label>
+            <span id="permissionMessage" class="permission-message" aria-live="polite">Please confirm that you own or have permission to scan this URL before starting.</span>
+          </div>
+        </form>
+        <div class="scan-meta">
+          <span id="quotaHint">Early access · Free tier: 1 full desktop + mobile scan included</span>
+          <span>Checks 1440×900 desktop &amp; 390×844 mobile · SSRF-protected</span>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <div id="earlyAccessNotice" class="card hidden" role="status" aria-live="polite" tabindex="-1" style="margin-top:16px; border-color:var(--accent);">
+        <strong>Live automated browser scanning is in early access.</strong>
+        <p style="margin:8px 0 14px; color:var(--text-muted);">No scan was run and your URL was not sent anywhere. Explore the interactive demo report, or email <a href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20early%20access" style="color:var(--accent);">jamesz111666@gmail.com</a> to request early access.</p>
+        <a class="btn btn-primary btn-sm" href="./demo.html">View Demo Report</a>
+      </div>
+
+      <div id="progressCard" class="progress-card hidden">
+        <div class="progress-head">
+          <strong id="progressLabel">Starting scan…</strong>
+          <span id="progressPct" class="badge badge-neutral">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+        <div class="stages-grid" id="stagesGrid">
+          <div class="stage-pill" data-stage="desktop_load">1. Desktop load</div>
+          <div class="stage-pill" data-stage="links_buttons">2. Links &amp; button clicks</div>
+          <div class="stage-pill" data-stage="form_probe">3. Form probe</div>
+          <div class="stage-pill" data-stage="admin_probe">4. Admin route probe</div>
+          <div class="stage-pill" data-stage="mobile_check">5. Mobile viewport</div>
+          <div class="stage-pill" data-stage="report_build">6. Report &amp; fix prompts</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checks" class="section">
+      <h2 class="section-title">6 launch breakers checked automatically</h2>
+      <p class="section-sub">The exact failures that slip past AI coding agents when they say "Done".</p>
+      <div class="grid-3">
+        <div class="card check-card">
+          <h3>Dead Buttons</h3>
+          <p>Clicks visible non-destructive buttons and flags any control with zero navigation, DOM update, modal, or network request.</p>
+        </div>
+        <div class="card check-card">
+          <h3>Broken Links (4xx/5xx)</h3>
+          <p>Audits internal and outbound links to catch 404 dead ends and server errors before your launch post goes live.</p>
+        </div>
+        <div class="card check-card">
+          <h3>Console &amp; Runtime Errors</h3>
+          <p>Captures uncaught JavaScript exceptions, console errors, and failed API/asset requests during load and interaction.</p>
+        </div>
+        <div class="card check-card">
+          <h3>Form Submission Failures</h3>
+          <p>Safely probes visible waitlist, contact, and signup forms with dummy data to catch 4xx/5xx errors and silent no-ops.</p>
+        </div>
+        <div class="card check-card">
+          <h3>Mobile Layout Overflows</h3>
+          <p>Tests at 390×844 phone width to pinpoint horizontal overflow elements, clipped CTAs, and tiny tap targets.</p>
+        </div>
+        <div class="card check-card">
+          <h3>Exposed Admin Routes</h3>
+          <p>Probes common internal/admin routes while logged out (with SPA fallback guards) so private panels stay locked down.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recent" class="section">
+      <h2 class="section-title">Explore a Demo Report</h2>
+      <p class="section-sub">Live automated browser scanning is currently in early access.</p>
+      <div id="recentList" class="recent-list hidden">
+        </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <button id="clearRecentBtn" class="btn btn-ghost btn-sm hidden" type="button">Clear My History</button>
+      </div>
+      <div class="recent-row" style="margin-top:16px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;"><strong>See an example report</strong><span class="badge badge-neutral">Demo fixture</span></div>
+          <div class="recent-sub">A static sample scanned from our local demo app with intentional bugs. This is not a live scan of a user's website.</div>
+        </div>
+        <a id="sampleReportLink" class="btn btn-secondary btn-sm" href="./demo.html">View Demo Report</a>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title">Simple pricing for solo founders</h2>
+      <p class="section-sub">One broken signup or exposed admin route costs more than a pre-launch check.</p>
+      <div class="grid-3">
+        <div class="card pricing-card">
+          <div>
+            <span class="badge badge-neutral">Free</span>
+            <div class="price-amount">$0 <span>/ 1 scan</span></div>
+            <ul class="feature-list">
+              <li>1 full desktop + mobile click-through scan</li>
+              <li>Shareable visual QA report link</li>
+              <li>Copy-paste AI fix prompts (Cursor, Lovable, v0/Bolt)</li>
+              <li>JSON &amp; Markdown export</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" type="button" onclick="document.getElementById('urlInput').focus()">
+            Try Live Scan (Early Access)
+          </button>
+        </div>
+
+        <div class="card pricing-card featured">
+          <div>
+            <span class="badge badge-low">Launch Pack</span>
+            <div class="price-amount">$9 <span>one-time · 10 scans</span></div>
+            <ul class="feature-list">
+              <li>10 full desktop + mobile launch scans</li>
+              <li>All 6 issue detectors on every scan</li>
+              <li>Shareable visual QA reports with screenshots</li>
+              <li>Copy-paste fix prompts for Cursor, Lovable, v0/Bolt</li>
+              <li>JSON &amp; Markdown export</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" type="button" data-checkout="pack" data-plan="Launch Pack ($9 one-time for 10 scans)">
+            Get Launch Pack
+          </button>
+        </div>
+
+        <div class="card pricing-card">
+          <div>
+            <span class="badge badge-neutral">Pro</span>
+            <div class="price-amount">$19 <span>/ month</span></div>
+            <ul class="feature-list">
+              <li>Unlimited desktop + mobile click-through scans</li>
+              <li>All 6 issue detectors on every scan</li>
+              <li>Shareable visual QA reports with screenshots</li>
+              <li>Copy-paste fix prompts for Cursor, Lovable, v0/Bolt</li>
+              <li>JSON &amp; Markdown export</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" type="button" data-checkout="pro" data-plan="Pro ($19/mo unlimited scans)">
+            Upgrade to Pro
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Launch Click-Through QA</span>
+      <span>Scan only websites you own or have permission to test</span>
+    </footer>
+  </main>
+
+  <!-- Checkout / Upgrade Modal -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="badge badge-low">Plans</span>
+        <button id="closeModalBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <h3 id="modalTitle" style="margin:0 0 8px; font-size:20px;">Early access</h3>
+      <p id="modalBody" style="margin:0 0 16px; color:var(--text-muted); font-size:14px;">
+        Early access checkout coming soon — contact <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="modalPackBtn" class="btn btn-primary btn-sm hidden" type="button">Get Launch Pack — $9</button>
+        <button id="modalProBtn" class="btn btn-primary btn-sm hidden" type="button">Upgrade to Pro — $19/mo</button>
+        <button id="dismissModalBtn" class="btn btn-secondary btn-sm" type="button">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
