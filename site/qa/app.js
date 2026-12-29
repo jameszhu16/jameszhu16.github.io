@@ -7,7 +7,6 @@
   const permissionMessage = $("permissionMessage");
   const errorBanner = $("errorBanner");
   const notice = $("earlyAccessNotice");
-  const checkoutModal = $("checkoutModal");
 
   function updatePermissionUi(invalid = false) {
     const ok = authorizedInput.checked;
@@ -21,26 +20,26 @@
 
   authorizedInput.addEventListener("change", () => updatePermissionUi());
 
-  function openCheckoutModal(title) {
-    $("modalTitle").textContent = title || "Early access";
-    $("modalBody").innerHTML = 'Early access checkout coming soon — contact <a href="mailto:jamesz111666@gmail.com" style="color:var(--accent);">jamesz111666@gmail.com</a>';
-    checkoutModal.classList.remove("hidden");
-  }
-  function closeCheckoutModal() {
-    checkoutModal.classList.add("hidden");
-  }
+  const checkoutUrls = {
+    pack: "https://buy.stripe.com/5kQ00jcGn0224wQ2xV33W01",
+    pro: "https://buy.stripe.com/8x27sLfSz4ii4wQ1tR33W02",
+  };
+  document.querySelectorAll("[data-checkout]").forEach((btn) => {
+    const plan = btn.getAttribute("data-checkout");
+    if (plan === "pack" || plan === "pro") {
+      btn.addEventListener("click", () => {
+        window.location.assign(checkoutUrls[plan]);
+      });
+    }
+  });
 
-  $("closeModalBtn").addEventListener("click", closeCheckoutModal);
-  $("dismissModalBtn").addEventListener("click", closeCheckoutModal);
-  checkoutModal.addEventListener("click", (e) => {
-    if (e.target === checkoutModal) closeCheckoutModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeCheckoutModal();
-  });
-  document.querySelectorAll("[data-plan]").forEach((btn) => {
-    btn.addEventListener("click", () => openCheckoutModal(btn.getAttribute("data-plan")));
-  });
+  const checkout = new URLSearchParams(window.location.search).get("checkout");
+  if (checkout === "pack_success" || checkout === "pro_success") {
+    $("checkoutSuccessTitle").textContent = checkout === "pack_success"
+      ? "Thank you for purchasing the Launch Pack (10 scans)!"
+      : "Thank you for subscribing to Pro!";
+    $("checkoutSuccess").classList.remove("hidden");
+  }
 
   scanForm.addEventListener("submit", (e) => {
     e.preventDefault();

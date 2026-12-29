@@ -23,6 +23,10 @@
   </header>
 
   <main class="container">
+    <section id="checkoutSuccess" class="card hidden" role="status" aria-live="polite" style="margin-top:24px; border-color:var(--accent);">
+      <strong id="checkoutSuccessTitle"></strong>
+      <p style="margin:8px 0 0; color:var(--text-muted);">Live scanning is currently in early access. Email <a href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20purchase" style="color:var(--accent);">jamesz111666@gmail.com</a> from the email address you used at checkout to arrange your scans, ask a question, or cancel a Pro subscription.</p>
+    </section>
     <section class="hero">
       <div class="eyebrow">Built for Cursor · Lovable · v0 · Bolt · Replit</div>
       <h1>Drop your URL. See what breaks before users do.</h1>
@@ -137,6 +141,10 @@
     <section id="pricing" class="section">
       <h2 class="section-title">Simple pricing for solo founders</h2>
       <p class="section-sub">One broken signup or exposed admin route costs more than a pre-launch check.</p>
+      <div class="card" data-testid="paid-early-access" style="margin-bottom:20px;">
+        <strong>Early access for paid plans:</strong>
+        Live scanning is not yet self-service on this page. After paying through Stripe, contact <a href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20purchase" style="color:var(--accent);">jamesz111666@gmail.com</a> to arrange your scans. Pro renews monthly; contact the same email to cancel. Applicable sales tax is calculated at checkout.
+      </div>
       <div class="grid-3">
         <div class="card pricing-card">
           <div>
@@ -195,27 +203,6 @@
       <span>Scan only websites you own or have permission to test</span>
     </footer>
   </main>
-
-  <!-- Checkout / Upgrade Modal -->
-  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="badge badge-low">Plans</span>
-        <button id="closeModalBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
-      </div>
-      <h3 id="modalTitle" style="margin:0 0 8px; font-size:20px;">Early access</h3>
-      <p id="modalBody" style="margin:0 0 16px; color:var(--text-muted); font-size:14px;">
-        Early access checkout coming soon — contact <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>
-      </p>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="modalPackBtn" class="btn btn-primary btn-sm hidden" type="button">Get Launch Pack — $9</button>
-        <button id="modalProBtn" class="btn btn-primary btn-sm hidden" type="button">Upgrade to Pro — $19/mo</button>
-        <button id="dismissModalBtn" class="btn btn-secondary btn-sm" type="button">
-          Got it
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script src="./app.js"></script>
 </body>
