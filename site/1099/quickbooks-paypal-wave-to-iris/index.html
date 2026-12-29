@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBooks, PayPal & Wave to IRS IRIS CSV: 1099-NEC Prep</title>
+<meta name="description" content="Turn QuickBooks, PayPal, or Wave exports into a 2026 1099-NEC list for IRS IRIS: title rows, vendor credits, negative PayPal amounts, 1099-K.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jamesjz.com/1099/quickbooks-paypal-wave-to-iris/">
+<link rel="icon" href="/1099/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QuickBooks, PayPal & Wave to IRS IRIS CSV: 1099-NEC Prep">
+<meta property="og:description" content="Turn QuickBooks, PayPal, or Wave exports into a 2026 1099-NEC list for IRS IRIS: title rows, vendor credits, negative PayPal amounts, 1099-K.">
+<meta property="og:url" content="https://jamesjz.com/1099/quickbooks-paypal-wave-to-iris/">
+<meta property="og:image" content="https://jamesjz.com/1099/og-1099.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1099-NEC Season Kit — 2026 Tax Year, due Feb 1, 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuickBooks, PayPal & Wave to IRS IRIS CSV: 1099-NEC Prep">
+<meta name="twitter:description" content="Turn QuickBooks, PayPal, or Wave exports into a 2026 1099-NEC list for IRS IRIS: title rows, vendor credits, negative PayPal amounts, 1099-K.">
+<meta name="twitter:image" content="https://jamesjz.com/1099/og-1099.png">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--indigo:#4f46e5;--indigo-d:#4338ca}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:#3730a3}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-weight:800;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4338ca}
+h1{font-size:28px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:20px;margin:28px 0 8px}
+h3{font-size:16px;margin:18px 0 6px}
+p,li{color:#1e293b}
+.lead{color:var(--muted)}
+.answer,.bridge,.bottom{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.answer{border-color:#c7d2fe;background:linear-gradient(180deg,#eef2ff,#fff)}
+.btn{display:inline-block;background:var(--indigo);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;margin-top:8px}
+.btn:hover{background:var(--indigo-d)}
+.sub{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:10px 0 6px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.scroll{overflow-x:auto}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.cols{display:grid;gap:12px}
+@media(min-width:720px){.cols{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+@media(max-width:480px){h1{font-size:24px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I upload a QuickBooks export directly to IRIS?","acceptedAnswer":{"@type":"Answer","text":"No. A QuickBooks report export is not an IRS IRIS CSV. First build a correct 2026 contractor list, then format the rows to the IRIS CSV rules."}},{"@type":"Question","name":"Do PayPal payments count toward the $2,000 threshold?","acceptedAnswer":{"@type":"Answer","text":"Payments made through PayPal as a third-party network are reported by PayPal on Form 1099-K and do not go on your Form 1099-NEC. Review bank-funded or personal transfers yourself."}},{"@type":"Question","name":"Why is my QuickBooks 1099 total lower than what I paid?","acceptedAnswer":{"@type":"Answer","text":"Users have reported QuickBooks 1099 totals subtracting a vendor credit from the cash paid. Compare the report against actual payments before filing."}},{"@type":"Question","name":"What if my Wave export has no payment method?","acceptedAnswer":{"@type":"Answer","text":"If the export does not say how each contractor was paid, classify card and PayPal payments before applying the $2,000 threshold."}},{"@type":"Question","name":"Can I upload Excel (.xlsx) files?","acceptedAnswer":{"@type":"Answer","text":"Yes. 1099-NEC Season Kit reads CSV and Excel files in your browser. The file is not uploaded to a server."}}]},{"@type":"HowTo","name":"The 4-step prep flow","step":[{"@type":"HowToStep","text":"Export 2026 payments from your accounting tool."},{"@type":"HowToStep","text":"Combine payments by contractor and keep only 2026 dates."},{"@type":"HowToStep","text":"Apply the $2,000 threshold, 1099-K exclusions, corporation rules, and backup withholding."},{"@type":"HowToStep","text":"Fill W-9 details and format to the IRIS CSV rules."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1099-NEC Season Kit","item":"https://jamesjz.com/1099/"},{"@type":"ListItem","position":2,"name":"QuickBooks / PayPal / Wave to IRIS Guide","item":"https://jamesjz.com/1099/quickbooks-paypal-wave-to-iris/"}]}]}</script>
+</head><body><div class="wrap"><header class="top">
+<a class="brand" href="https://jamesjz.com/1099/">1099-NEC Season Kit</a>
+<nav>
+<a href="https://jamesjz.com/1099/2026-2000-threshold/">2026 $2,000 threshold</a>
+<a href="https://jamesjz.com/1099/iris-csv-errors/">IRIS CSV errors</a>
+<a href="https://jamesjz.com/1099/quickbooks-paypal-wave-to-iris/">QuickBooks / PayPal / Wave</a>
+</nav>
+</header>
+<p class="kicker">Export prep · Tax Year 2026</p>
+<h1>From QuickBooks, PayPal, or Wave exports to an IRS IRIS 1099-NEC CSV (2026 payments)</h1>
+<p class="lead">Accounting exports are not IRIS files. You first need a correct 2026 contractor total list — threshold, 1099-K exclusions, and W-9 details — then IRIS formatting.</p>
+<div class="answer">
+<a class="btn" href="https://jamesjz.com/1099/">Upload your QuickBooks, PayPal, or Wave export — free check</a>
+<p class="sub">Auto-detects the platform and header row, handles negative PayPal amounts, filters to 2026 dates, and applies the $2,000 rule — 100% in your browser.</p>
+</div>
+
+<h2>The 4-step prep flow</h2>
+<ol>
+<li>Export 2026 payments from your accounting tool.</li>
+<li>Combine payments by contractor and keep only 2026 dates.</li>
+<li>Apply the <a href="https://jamesjz.com/1099/2026-2000-threshold/">$2,000 threshold</a>, 1099-K exclusions, corporation rules, and backup withholding.</li>
+<li>Fill W-9 details and format to the <a href="https://jamesjz.com/1099/iris-csv-errors/">IRIS CSV rules</a>.</li>
+</ol>
+
+<h2>QuickBooks Online</h2>
+<h3>Which report to export</h3>
+<p>Use Transaction List by Vendor, or Expenses by Vendor Detail, filtered to January 1–December 31, 2026, and export to Excel or CSV. Use the Vendor Contact List for names, addresses, TINs, and 1099 tracking.</p>
+<h3>Pitfall — title rows above the headers</h3>
+<p>QuickBooks report exports put the company name, report name, and date range in the first rows. Make sure the real header row is used.</p>
+<h3>Pitfall — vendor-credit double-netting</h3>
+<p>Users have reported QuickBooks 1099 totals subtracting a vendor credit from the cash paid. For example, a $1,000 bill, $800 paid, and a $200 credit can show $600 instead of $800. Compare totals against actual payments.</p>
+<h3>Pitfall — card payments mixed in</h3>
+<p>Confirm that bills paid by credit card are not counted in 1099-NEC totals.</p>
+<h3>Optional second file</h3>
+<p>Merge a vendor or W-9 contact list to fill TINs and addresses.</p>
+<div class="bridge">
+<p><strong>Upload your export to see contractor totals with card and PayPal payments set aside, in about 30 seconds, without sending your file anywhere.</strong></p>
+<a class="btn" href="https://jamesjz.com/1099/">Check my export free</a>
+</div>
+
+<h2>PayPal</h2>
+<h3>Export</h3>
+<p>Use Activity download, choose CSV, and set the date range to January 1–December 31, 2026.</p>
+<h3>Pitfall — negative outgoing amounts</h3>
+<p>Payments you sent can appear as negative numbers. Treat them as positive contractor payments, and keep refunds separate. A file that is mostly positive should not be inverted just because one refund is negative.</p>
+<h3>Pitfall — 1099-K</h3>
+<p>Payments made through PayPal as a third-party network are reported by PayPal on Form 1099-K and do not go on your 1099-NEC. Review bank-funded or personal transfers.</p>
+<h3>Pitfall — non-payment rows</h3>
+<p>Holds, transfers between your own accounts, fees, and currency conversions should be excluded. Reversed, failed, pending, cancelled, void, declined, refunded, or denied status rows should not be counted as completed payments.</p>
+
+<h2>Wave</h2>
+<h3>Export</h3>
+<p>Export Account Transactions or a transaction export for 2026 as CSV.</p>
+<h3>Pitfall — separate debit and credit columns</h3>
+<p>Identify which column is the outgoing payment before totaling contractors.</p>
+<h3>Pitfall — missing payment methods</h3>
+<p>If the export does not say how each contractor was paid, you cannot tell card or PayPal payments from checks or ACH. Classify them before applying the threshold.</p>
+
+<h2>Combining several exports</h2>
+<p>The tool reads one payments file at a time. Combine QuickBooks, PayPal, and bank exports into one sheet with the same columns before uploading, or check each file separately and add totals by contractor.</p>
+<p>Within one file, rows are grouped by contractor name, so spelling differences such as “Acme LLC” and “Acme, LLC.” can split one contractor into two. Review the list. Watch for the same payment appearing in two exports, for example a PayPal payment also recorded in QuickBooks.</p>
+<p><a href="https://jamesjz.com/1099/iris-csv-errors/">Next: fix IRIS CSV formatting before upload.</a></p>
+
+<h2>Keep only 2026 payments</h2>
+<p>Filter by payment date in 2026. Payments made in late 2025 or early 2027 do not belong on the 2026 form. The 2026 forms are due Monday, February 1, 2027.</p>
+
+<h2>Payment-method decision table</h2>
+<div class="scroll"><table>
+<thead><tr><th>How you paid</th><th>Counts toward 1099-NEC?</th></tr></thead>
+<tbody>
+<tr><td>Check, ACH, wire, Zelle, cash</td><td>Yes</td></tr>
+<tr><td>Credit card, debit card, payment card</td><td>No — processor reports on 1099-K</td></tr>
+<tr><td>PayPal, Stripe, Square, Venmo business (third-party network)</td><td>No — reported on 1099-K</td></tr>
+<tr><td>Venmo personal / bank-funded app payment</td><td>Review</td></tr>
+<tr><td>Unknown / blank</td><td>Classify before filing</td></tr>
+</tbody></table></div>
+<p>See the <a href="https://jamesjz.com/1099/2026-2000-threshold/">2026 $2,000 threshold and state exceptions</a>.</p>
+
+<h2>Then format for IRIS</h2>
+<p>After the contractor list is right, format names, TINs, and ZIP codes for IRIS, and split files at 100 rows. Use the <a href="https://jamesjz.com/1099/iris-csv-errors/">IRIS CSV rejection fixes</a>. TINs in the IRIS CSV are written with dashes: EIN XX-XXXXXXX, SSN or ITIN XXX-XX-XXXX.</p>
+
+<h2>FAQ</h2>
+<h3>Can I upload a QuickBooks export directly to IRIS?</h3><p>No. A QuickBooks report export is not an IRS IRIS CSV. First build a correct 2026 contractor list, then format the rows to the IRIS CSV rules.</p>
+<h3>Do PayPal payments count toward the $2,000 threshold?</h3><p>Payments made through PayPal as a third-party network are reported by PayPal on Form 1099-K and do not go on your Form 1099-NEC. Review bank-funded or personal transfers yourself.</p>
+<h3>Why is my QuickBooks 1099 total lower than what I paid?</h3><p>Users have reported QuickBooks 1099 totals subtracting a vendor credit from the cash paid. Compare the report against actual payments before filing.</p>
+<h3>What if my Wave export has no payment method?</h3><p>If the export does not say how each contractor was paid, classify card and PayPal payments before applying the $2,000 threshold.</p>
+<h3>Can I upload Excel (.xlsx) files?</h3><p>Yes. 1099-NEC Season Kit reads CSV and Excel files in your browser. The file is not uploaded to a server.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. 12/2026)</li>
+<li>IRS Publication 5717</li>
+<li>QuickBooks Online, PayPal, and Wave export help pages</li>
+</ul>
+
+<div class="bottom">
+<p>Need the IRIS file itself? The $19 one-time Season Pass cleans and exports the IRS IRIS CSV (TY2025 54-column baseline, flagged for TY2026 Box 1a and Boxes 1b–1d), plus Track1099 / Tax1099 / TaxBandits import CSVs and verification worksheets (not official IRS forms).</p>
+<a class="btn" href="https://jamesjz.com/1099/">Open 1099-NEC Season Kit</a>
+</div>
+<footer>
+<p>1099-NEC Season Kit is an independent tool, not affiliated with the IRS. This page explains general federal rules and is not tax advice. State rules differ. Last reviewed: December 29, 2026.</p>
+<p>Questions or billing issues? Email <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>.</p>
+</footer>
+</div></body></html>

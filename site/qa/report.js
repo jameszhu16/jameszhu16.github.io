@@ -1,40 +1,37 @@
-const CATEGORY_LABELS = {
-  dead_button: "Dead Button",
-  broken_link: "Broken Link",
-  console_error: "Console / Runtime Error",
-  form_failure: "Form Failure",
-  mobile_overflow: "Mobile Overflow",
-  unauth_admin: "Exposed Admin Route"
-};
-
-let currentReport = null;
-let activeTool = "cursor";
-let activeFilter = "all";
-
 const loadingState = document.getElementById("loadingState");
 const errorState = document.getElementById("errorState");
-const reportContent = document.getElementById("reportContent");
-const scoreNum = document.getElementById("scoreNum");
-const scoreRing = document.getElementById("scoreRing");
+const reportRoot = document.getElementById("reportRoot");
 const verdictBadge = document.getElementById("verdictBadge");
-const scannedAtLabel = document.getElementById("scannedAtLabel");
-const targetUrlHeading = document.getElementById("targetUrlHeading");
-const scanStatsLine = document.getElementById("scanStatsLine");
-const severityStrip = document.getElementById("severityStrip");
+const metaTime = document.getElementById("metaTime");
+const targetTitle = document.getElementById("targetTitle");
+const metricsLine = document.getElementById("metricsLine");
+const scoreRing = document.getElementById("scoreRing");
+const scoreLabel = document.getElementById("scoreLabel");
+const summaryStrip = document.getElementById("summaryStrip");
+const funnelSection = document.getElementById("funnelSection");
+const funnelList = document.getElementById("funnelList");
+const socialSection = document.getElementById("socialSection");
+const socialGrid = document.getElementById("socialGrid");
+const actionsPerformedBox = document.getElementById("actionsPerformedBox");
+const notTestedList = document.getElementById("notTestedList");
 const desktopImg = document.getElementById("desktopImg");
 const mobileImg = document.getElementById("mobileImg");
 const desktopShotWrap = document.getElementById("desktopShotWrap");
 const mobileShotWrap = document.getElementById("mobileShotWrap");
+const annotationLegend = document.getElementById("annotationLegend");
 const filterBar = document.getElementById("filterBar");
 const issuesList = document.getElementById("issuesList");
-const copyAllFixesBtn = document.getElementById("copyAllFixesBtn");
-const copyShareBtn = document.getElementById("copyShareBtn");
-const exportJsonBtn = document.getElementById("exportJsonBtn");
-const exportMdBtn = document.getElementById("exportMdBtn");
+const copyAllPromptBtn = document.getElementById("copyAllPromptBtn");
+const copyLinkBtn = document.getElementById("copyLinkBtn");
 const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
+const lightboxBody = document.getElementById("lightboxBody");
 
-function escapeHtml(str) {
+let currentReport = null;
+let selectedTool = "cursor";
+let selectedFilter = "all";
+let shotMode = "annotated";
+
+function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -42,238 +39,221 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function severityBadgeClass(sev) {
-  if (sev === "Critical") return "badge-critical";
-  if (sev === "High") return "badge-high";
-  if (sev === "Medium") return "badge-medium";
-  return "badge-low";
+function openLightbox(src, alt) {
+  if (!src) return;
+  lightboxBody.innerHTML = "";
+  const img = document.createElement("img");
+  img.className = "lightbox-img";
+  img.src = src;
+  img.alt = alt || "Zoomed screenshot";
+  lightboxBody.appendChild(img);
+  lightbox.classList.remove("hidden");
 }
 
-function verdictBadgeClass(verdict) {
-  if (verdict === "Ready to Launch") return "badge-ready";
-  if (verdict === "Blocked") return "badge-blocked";
-  return "badge-fix";
+function closeLightbox() {
+  lightbox.classList.add("hidden");
+  lightboxBody.innerHTML = "";
 }
 
-async function copyText(text, btn, defaultLabel) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-  }
-  const orig = defaultLabel || btn.textContent;
-  btn.textContent = "Copied!";
-  setTimeout(() => {
-    btn.textContent = orig;
-  }, 1600);
-}
+lightbox.addEventListener("click", closeLightbox);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !lightbox.classList.contains("hidden")) closeLightbox();
+});
 
-function formatEvidence(ev = {}) {
-  const lines = [];
-  if (ev.url) lines.push(`URL: ${ev.url}`);
-  if (ev.status != null) lines.push(`HTTP Status: ${ev.status}`);
-  if (ev.selector) lines.push(`Selector: ${ev.selector}`);
-  if (ev.buttonText) lines.push(`Button Text: "${ev.buttonText}"`);
-  if (ev.linkText) lines.push(`Link Text: "${ev.linkText}"`);
-  if (ev.viewport) lines.push(`Viewport: ${ev.viewport}`);
-  if (ev.overflowPx != null) {
-    lines.push(`Overflow: +${ev.overflowPx}px (scrollWidth ${ev.scrollWidth}px vs ${ev.viewportWidth}px)`);
-  }
-  if (ev.offendingElements?.length) {
-    lines.push(
-      "Offending Elements: " +
-        ev.offendingElements.map((o) => `${o.selector} (${o.width}px, +${o.overflowPx}px)`).join(" | ")
-    );
-  }
-  if (ev.errorMessage) lines.push(`Error: ${ev.errorMessage}`);
-  if (ev.detail) lines.push(`Detail: ${ev.detail}`);
-  return lines.join("\n");
-}
+function updateScreenshots() {
+  if (!currentReport) return;
+  const s = currentReport.screenshots || {};
+  const dSrc = shotMode === "annotated" && s.desktopAnnotated ? s.desktopAnnotated : s.desktop;
+  const mSrc = shotMode === "annotated" && s.mobileAnnotated ? s.mobileAnnotated : s.mobile;
+  if (dSrc) desktopImg.src = dSrc;
+  if (mSrc) mobileImg.src = mSrc;
 
-function renderFilters() {
-  const issues = currentReport.issues || [];
-  const countsByCat = {};
-  for (const iss of issues) {
-    countsByCat[iss.category] = (countsByCat[iss.category] || 0) + 1;
-  }
-
-  const pills = [{ key: "all", label: `All (${issues.length})` }];
-  for (const [cat, label] of Object.entries(CATEGORY_LABELS)) {
-    if (countsByCat[cat]) {
-      pills.push({ key: cat, label: `${label} (${countsByCat[cat]})` });
-    }
-  }
-
-  filterBar.innerHTML = pills
-    .map(
-      (p) =>
-        `<button class="filter-pill ${activeFilter === p.key ? "active" : ""}" type="button" data-filter="${p.key}">${escapeHtml(p.label)}</button>`
-    )
-    .join("");
-
-  filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeFilter = btn.getAttribute("data-filter");
-      renderFilters();
-      renderIssues();
-    });
+  document.querySelectorAll("#shotModeTabs .tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.shotMode === shotMode);
   });
+
+  const legend = currentReport.annotationLegend || [];
+  if (shotMode === "annotated" && legend.length) {
+    annotationLegend.innerHTML = legend
+      .map((item) => `<span class="legend-chip"><strong>#${item.badge}</strong> ${esc(item.title)} <em>(${esc(item.viewport)})</em></span>`)
+      .join("");
+    annotationLegend.classList.remove("hidden");
+  } else {
+    annotationLegend.classList.add("hidden");
+  }
 }
 
 function renderIssues() {
-  const issues = (currentReport.issues || []).filter(
-    (iss) => activeFilter === "all" || iss.category === activeFilter
-  );
+  const issues = currentReport.issues || [];
+  const filtered = selectedFilter === "all"
+    ? issues
+    : issues.filter((i) => String(i.severity).toLowerCase() === selectedFilter);
 
-  if (issues.length === 0) {
-    issuesList.innerHTML = `
-      <div class="card" style="text-align:center; padding:32px;">
-        <span class="badge badge-ready" style="margin-bottom:10px;">Clean Pass</span>
-        <h3 style="margin:6px 0;">No launch-blocking issues found</h3>
-        <p style="margin:0; color:var(--text-muted); font-size:14px;">
-          Desktop (1440×900) and Mobile (390×844) checks completed cleanly with zero detected issues in this view.
-        </p>
-      </div>
-    `;
+  if (!filtered.length) {
+    issuesList.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted); padding:28px;">No findings match this filter.</div>';
     return;
   }
 
-  const toolLabel = activeTool === "cursor" ? "Cursor" : activeTool === "lovable" ? "Lovable" : "v0 / Bolt";
+  issuesList.innerHTML = filtered
+    .map((issue, idx) => {
+      const sev = String(issue.severity || "medium").toLowerCase();
+      const ev = issue.evidence || {};
+      const evParts = [];
+      if (ev.selector) evParts.push(`Selector: <code>${esc(ev.selector)}</code>`);
+      if (ev.status != null) evParts.push(`HTTP ${esc(ev.status)}`);
+      if (ev.viewport) evParts.push(`Viewport: ${esc(ev.viewport)}`);
+      if (ev.url) evParts.push(`URL: <code>${esc(ev.url)}</code>`);
+      if (ev.detail) evParts.push(esc(ev.detail));
+      const prompts = issue.prompts || {};
+      const promptText = prompts[selectedTool] || prompts.cursor || "";
 
-  issuesList.innerHTML = issues
-    .map((iss, idx) => {
-      const catLabel = CATEGORY_LABELS[iss.category] || iss.category;
-      const promptText = iss.prompts?.[activeTool] || iss.prompts?.cursor || "";
-      return `
-        <article class="issue-card" data-category="${escapeHtml(iss.category)}" data-severity="${escapeHtml(iss.severity)}">
-          <div class="issue-top">
-            <div style="flex:1 1 480px;">
-              <div class="issue-badges">
-                <span class="badge ${severityBadgeClass(iss.severity)}">${escapeHtml(iss.severity)}</span>
-                <span class="badge badge-neutral">${escapeHtml(catLabel)}</span>
-              </div>
-              <h3 class="issue-title">${escapeHtml(iss.title)}</h3>
-              <p class="issue-impact">${escapeHtml(iss.impact)}</p>
-            </div>
-            <button class="btn btn-secondary btn-sm copy-issue-btn" type="button" data-idx="${idx}">
-              Copy ${toolLabel} Fix Prompt
-            </button>
+      return `<article class="card issue-card">
+        <div class="issue-head">
+          <span class="badge badge-${esc(sev)}">${esc(sev).toUpperCase()}</span>
+          <span class="badge badge-neutral">${esc(issue.category)}</span>
+        </div>
+        <h3 class="issue-title">${esc(issue.title)}</h3>
+        <p class="issue-impact">${esc(issue.impact)}</p>
+        ${evParts.length ? `<div class="issue-evidence">${evParts.join(" · ")}</div>` : ""}
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>IDE Fix Packet (${esc(selectedTool.replace("_", " ").toUpperCase())})</span>
+            <button class="btn btn-secondary btn-sm copy-issue-btn" type="button" data-idx="${idx}">Copy Fix Prompt</button>
           </div>
-          <div class="evidence-box">${escapeHtml(formatEvidence(iss.evidence))}</div>
-          <details class="prompt-details">
-            <summary>Preview ${toolLabel} fix prompt</summary>
-            <pre class="prompt-pre">${escapeHtml(promptText)}</pre>
-          </details>
-        </article>
-      `;
+          <pre class="prompt-pre">${esc(promptText)}</pre>
+        </div>
+      </article>`;
     })
     .join("");
 
   issuesList.querySelectorAll(".copy-issue-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.getAttribute("data-idx"));
-      const iss = issues[idx];
-      const promptText = iss?.prompts?.[activeTool] || iss?.prompts?.cursor || "";
-      copyText(promptText, btn, btn.textContent);
+    btn.addEventListener("click", async () => {
+      const issue = filtered[Number(btn.dataset.idx)];
+      const text = issue?.prompts?.[selectedTool] || issue?.prompts?.cursor || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy Fix Prompt"), 1600);
+      } catch {}
     });
   });
 }
 
 function renderReport(report) {
   currentReport = report;
-  document.getElementById("demoNotice").classList.toggle("hidden", !report.isDemo);
-  document.title = `${report.verdict} (${report.score}/100) — Launch Click-Through QA`;
+  loadingState.classList.add("hidden");
+  reportRoot.classList.remove("hidden");
 
-  scoreNum.textContent = String(report.score);
-  if (report.score >= 85) scoreRing.style.borderColor = "var(--green)";
-  else if (report.score >= 50) scoreRing.style.borderColor = "var(--amber)";
-  else scoreRing.style.borderColor = "var(--red)";
+  targetTitle.textContent = report.targetUrl;
+  metaTime.textContent = report.scannedAt ? new Date(report.scannedAt).toLocaleString() : "";
+  scoreRing.textContent = String(report.score ?? 0);
+  scoreLabel.textContent = `${report.score ?? 0} / 100`;
+  verdictBadge.textContent = report.verdict || "Review";
+  verdictBadge.className = "badge " + (report.score >= 85 ? "badge-pass" : report.score >= 60 ? "badge-medium" : "badge-critical");
 
-  verdictBadge.textContent = report.verdict;
-  verdictBadge.className = `badge ${verdictBadgeClass(report.verdict)}`;
-  scannedAtLabel.textContent = `Scanned ${new Date(report.scannedAt).toLocaleString()} (${(report.durationMs / 1000).toFixed(1)}s)`;
-  targetUrlHeading.textContent = report.targetUrl;
+  const m = report.metrics || {};
+  metricsLine.textContent = `Links checked: ${m.linksChecked ?? 0} · Buttons clicked: ${m.buttonsTested ?? 0} · Forms tested: ${m.formsTested ?? 0} · Funnel hops: ${m.funnelHops ?? 0} · Duration: ${((report.durationMs || 0) / 1000).toFixed(1)}s`;
 
-  const st = report.stats || {};
-  scanStatsLine.textContent = `Checked ${st.linksChecked || 0} links · ${st.buttonsClicked || 0} buttons clicked · ${st.formsProbed || 0} form(s) probed · ${st.adminRoutesProbed || 0} admin routes probed`;
-
-  const c = report.severityCounts || {};
-  severityStrip.innerHTML = `
-    <span class="badge badge-critical">${c.Critical || 0} Critical</span>
-    <span class="badge badge-high">${c.High || 0} High</span>
-    <span class="badge badge-medium">${c.Medium || 0} Medium</span>
-    <span class="badge badge-low">${c.Low || 0} Low</span>
+  const sc = report.severityCounts || { critical: 0, high: 0, medium: 0, low: 0 };
+  summaryStrip.innerHTML = `
+    <div class="summary-cell"><span>Critical</span><strong>${sc.critical}</strong></div>
+    <div class="summary-cell"><span>High</span><strong>${sc.high}</strong></div>
+    <div class="summary-cell"><span>Medium</span><strong>${sc.medium}</strong></div>
+    <div class="summary-cell"><span>Low</span><strong>${sc.low}</strong></div>
   `;
 
-  desktopImg.src = report.screenshots.desktop;
-  mobileImg.src = report.screenshots.mobile;
-  exportMdBtn.href = "./demo/report.md";
-  exportMdBtn.download = "launch-qa-demo-fixture.md";
+  if (report.funnelSteps?.length) {
+    funnelList.innerHTML = report.funnelSteps
+      .map((s) => `<div class="funnel-step ${s.ok ? "ok" : "fail"}">
+        <div class="funnel-hop">Hop ${s.hop}</div>
+        <div class="funnel-main"><strong>${esc(s.label)}</strong><div class="funnel-url">${esc(s.toUrl)}</div></div>
+        <span class="badge ${s.ok ? "badge-pass" : "badge-critical"}">${s.ok ? "OK" : "FAIL"} · ${esc(s.note || ("HTTP " + s.status))}</span>
+      </div>`)
+      .join("");
+    funnelSection.classList.remove("hidden");
+  }
 
-  renderFilters();
+  updateScreenshots();
+
+  if (report.socialPreview) {
+    const sp = report.socialPreview;
+    const title = sp.ogTitle || sp.title || "(Missing title)";
+    const desc = sp.ogDescription || sp.description || "(Missing meta description)";
+    const imgHtml = sp.ogImage && sp.ogImageOk
+      ? `<img class="social-card-img" src="${esc(sp.ogImage)}" alt="Open Graph preview" />`
+      : `<div class="social-card-missing">No valid og:image (${sp.ogImageStatus ? "HTTP " + sp.ogImageStatus : "missing"})</div>`;
+    socialGrid.innerHTML = `
+      <div class="social-card"><div class="social-card-label">X / Twitter Card</div>${imgHtml}<div class="social-card-body"><div class="social-domain">${esc(sp.hostname)}</div><div class="social-title">${esc(title)}</div><div class="social-desc">${esc(desc)}</div></div></div>
+      <div class="social-card"><div class="social-card-label">LinkedIn Share Preview</div>${imgHtml}<div class="social-card-body"><div class="social-title">${esc(title)}</div><div class="social-domain">${esc(sp.hostname)}</div></div></div>
+      <div class="social-card"><div class="social-card-label">Slack Unfurl Preview</div><div class="slack-accent"><div class="social-domain">${esc(sp.hostname)} · Favicon ${sp.faviconOk ? "OK" : "Missing/404"}</div><div class="social-title">${esc(title)}</div><div class="social-desc">${esc(desc)}</div></div></div>
+    `;
+    socialSection.classList.remove("hidden");
+  }
+
+  const act = report.actionsPerformed || {};
+  actionsPerformedBox.innerHTML = `
+    <div class="audit-row"><span>Buttons clicked (${(act.buttonsClicked || []).length}):</span> <strong>${esc((act.buttonsClicked || []).map((b) => `${b.label} (${b.outcome})`).join(", ") || "None on landing page")}</strong></div>
+    <div class="audit-row"><span>Routes visited (${(act.routesVisited || []).length}):</span> <strong>${esc((act.routesVisited || []).join(", ") || report.targetUrl)}</strong></div>
+    <div class="audit-row"><span>Mobile CTA hit-tests (${(act.mobileTaps || []).length}):</span> <strong>${esc((act.mobileTaps || []).map((t) => `${t.label} (${t.result})`).join(", ") || "390×844 layout & hit-test audit")}</strong></div>
+    <div class="audit-row"><span>Forms tested (${(act.formsTested || []).length}):</span> <strong>${esc((act.formsTested || []).map((f) => `${f.selector} (${f.outcome})`).join(", ") || "None")}</strong></div>
+  `;
+  notTestedList.innerHTML = (report.whatWasNotTested || []).map((item) => `<li>${esc(item)}</li>`).join("");
+
+  const counts = { all: (report.issues || []).length, critical: sc.critical, high: sc.high, medium: sc.medium, low: sc.low };
+  filterBar.innerHTML = Object.entries(counts)
+    .map(([k, v]) => `<button class="filter-btn ${selectedFilter === k ? "active" : ""}" type="button" data-filter="${k}">${k.toUpperCase()} (${v})</button>`)
+    .join("");
+  filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      selectedFilter = b.dataset.filter;
+      filterBar.querySelectorAll(".filter-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderIssues();
+    });
+  });
+
   renderIssues();
-
-  loadingState.classList.add("hidden");
-  reportContent.classList.remove("hidden");
 }
 
+desktopShotWrap.addEventListener("click", () => openLightbox(desktopImg.src, "Desktop screenshot"));
+mobileShotWrap.addEventListener("click", () => openLightbox(mobileImg.src, "Mobile screenshot"));
+document.querySelectorAll("#shotModeTabs .tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    shotMode = btn.dataset.shotMode;
+    updateScreenshots();
+  });
+});
 document.querySelectorAll("#toolTabs .tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    activeTool = btn.getAttribute("data-tool");
-    document.querySelectorAll("#toolTabs .tab-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+    selectedTool = btn.dataset.tool;
+    document.querySelectorAll("#toolTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
     renderIssues();
   });
 });
-
-copyAllFixesBtn.addEventListener("click", () => {
-  if (!currentReport) return;
-  const text = currentReport.bundledPrompts?.[activeTool] || currentReport.bundledPrompts?.cursor || "";
-  copyText(text, copyAllFixesBtn, "Copy All Fixes Prompt");
+copyLinkBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    copyLinkBtn.textContent = "Copied!";
+    setTimeout(() => (copyLinkBtn.textContent = "Copy Sample Link"), 1600);
+  } catch {}
+});
+copyAllPromptBtn.addEventListener("click", async () => {
+  const text = currentReport?.bundledPrompts?.[selectedTool] || currentReport?.bundledPrompts?.cursor || "";
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    copyAllPromptBtn.textContent = "Copied Fix-All!";
+    setTimeout(() => (copyAllPromptBtn.textContent = "Copy Fix-All Prompt"), 1600);
+  } catch {}
 });
 
-copyShareBtn.addEventListener("click", () => {
-  copyText(window.location.href, copyShareBtn, "Copy Share Link");
-});
-
-exportJsonBtn.addEventListener("click", () => {
-  if (!currentReport) return;
-  const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `launch-qa-${currentReport.id}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-function openLightbox(src) {
-  lightboxImg.src = src;
-  lightbox.classList.remove("hidden");
-}
-desktopShotWrap.addEventListener("click", () => openLightbox(desktopImg.src));
-mobileShotWrap.addEventListener("click", () => openLightbox(mobileImg.src));
-lightbox.addEventListener("click", () => lightbox.classList.add("hidden"));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") lightbox.classList.add("hidden");
-});
-
-async function init() {
+(async () => {
   try {
     const res = await fetch("./demo/report.json");
-    if (!res.ok) throw new Error("Report not found.");
-    const report = await res.json();
-    renderReport(report);
-  } catch (err) {
+    if (!res.ok) throw new Error("Failed to load sample report.");
+    renderReport(await res.json());
+  } catch {
     loadingState.classList.add("hidden");
-    errorState.textContent = err.message || "Could not load report.";
+    errorState.textContent = "Could not load the sample QA report.";
     errorState.classList.remove("hidden");
   }
-}
-
-init();
+})();

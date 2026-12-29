@@ -3,148 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Launch Click-Through QA — Drop your URL, see what breaks</title>
+  <title>Launch Click-Through QA — Real browser checks before you launch</title>
+  <meta name="description" content="Automated desktop + mobile browser click-through QA for AI-built and client web apps. Catch broken funnels, mobile overlap, leaked secrets, and missing social cards — with copy-paste IDE Fix Packets." />
+  <link rel="canonical" href="https://jamesjz.com/qa/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Launch Click-Through QA" />
+  <meta property="og:title" content="Launch Click-Through QA — Lighthouse checks page scores. We click your buttons." />
+  <meta property="og:description" content="Real Chromium click-through QA for AI-built apps. Check funnels, 390px mobile layout, social cards, and exposed secrets — with IDE Fix Packets for Cursor, Lovable, Bolt, and Claude Code." />
+  <meta property="og:url" content="https://jamesjz.com/qa/" />
+  <meta property="og:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Launch Click-Through QA social preview card." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Launch Click-Through QA — Real browser checks before you launch" />
+  <meta name="twitter:description" content="Automated desktop + mobile click-through QA with annotated screenshots and copy-paste IDE Fix Packets." />
+  <meta name="twitter:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <meta name="twitter:image:alt" content="Launch Click-Through QA social preview card." />
+
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="./index.html">
         <span class="brand-mark">QA</span>
         <span>Launch Click-Through QA</span>
       </a>
       <nav class="nav-links">
         <a href="#checks">What it checks</a>
-        <a href="./demo.html">Demo Report</a>
+        <a href="./demo.html">Interactive Sample</a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section id="checkoutSuccess" class="card hidden" role="status" aria-live="polite" style="margin-top:24px; border-color:var(--accent);">
-      <strong id="checkoutSuccessTitle"></strong>
-      <p style="margin:8px 0 0; color:var(--text-muted);">Live scanning is currently in early access. Email <a href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20purchase" style="color:var(--accent);">jamesz111666@gmail.com</a> from the email address you used at checkout to arrange your scans, ask a question, or cancel a Pro subscription.</p>
-    </section>
     <section class="hero">
-      <div class="eyebrow">Built for Cursor · Lovable · v0 · Bolt · Replit</div>
-      <h1>Drop your URL. See what breaks before users do.</h1>
+      <div class="eyebrow">Early Access · Built for Cursor · Lovable · Bolt · Claude Code</div>
+      <h1>Lighthouse checks page scores. We click your buttons.</h1>
       <p class="subtitle">
-        No test scripts. No CI setup. Paste your deployed app URL and get a desktop + mobile first-time-user click-through report with screenshots and copy-paste AI fix prompts in under a minute.
+        A real browser clicks safe buttons and tests public forms on desktop, checks your 390×844 mobile layout and CTA hit-tests, follows pricing/signup funnel links, previews social cards, and looks for exposed keys — with copy-paste IDE Fix Packets and white-label Sign-Off PDFs.
       </p>
 
-      <p style="margin:0 0 20px;"><a class="btn btn-secondary" href="./demo.html">View Demo Report</a></p>
-
       <div class="scan-box">
-        <form id="scanForm" class="scan-form" novalidate>
-          <input
-            id="urlInput"
-            class="scan-input"
-            type="url"
-            placeholder="https://myapp.vercel.app"
-            autocomplete="url"
-            required
-          />
-          <button id="scanBtn" class="btn btn-primary" type="submit" disabled>
-            Run Click-Through QA
-          </button>
-          <div class="permission-check">
-            <label for="authorizedInput">
-              <input id="authorizedInput" name="authorized" type="checkbox" required aria-describedby="permissionMessage" />
-              <span>I own or have permission to scan this URL</span>
-            </label>
-            <span id="permissionMessage" class="permission-message" aria-live="polite">Please confirm that you own or have permission to scan this URL before starting.</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div style="text-align:left; flex:1; min-width:240px;">
+            <span class="badge badge-low">Early Access Preview</span>
+            <h2 style="margin:8px 0 6px; font-size:19px;">Inspect a real v2 desktop + mobile QA report right now</h2>
+            <p style="margin:0; font-size:14px; color:var(--text-muted);">
+              Hosted self-serve live scanning is currently in early access while our dedicated Chromium scanner server launches. Explore a real live HTTPS scan report below or request early access.
+            </p>
           </div>
-        </form>
-        <div class="scan-meta">
-          <span id="quotaHint">Early access · Free tier: 1 full desktop + mobile scan included</span>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="./demo.html">View Interactive Sample Report →</a>
+            <a class="btn btn-secondary" href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20Early%20Access">Request Early Access</a>
+          </div>
+        </div>
+        <div class="scan-meta" style="margin-top:14px;">
+          <span>Real Chromium clicks · Skips payment &amp; destructive actions</span>
           <span>Checks 1440×900 desktop &amp; 390×844 mobile · SSRF-protected</span>
-        </div>
-      </div>
-
-      <div id="errorBanner" class="error-banner hidden"></div>
-
-      <div id="earlyAccessNotice" class="card hidden" role="status" aria-live="polite" tabindex="-1" style="margin-top:16px; border-color:var(--accent);">
-        <strong>Live automated browser scanning is in early access.</strong>
-        <p style="margin:8px 0 14px; color:var(--text-muted);">No scan was run and your URL was not sent anywhere. Explore the interactive demo report, or email <a href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20early%20access" style="color:var(--accent);">jamesz111666@gmail.com</a> to request early access.</p>
-        <a class="btn btn-primary btn-sm" href="./demo.html">View Demo Report</a>
-      </div>
-
-      <div id="progressCard" class="progress-card hidden">
-        <div class="progress-head">
-          <strong id="progressLabel">Starting scan…</strong>
-          <span id="progressPct" class="badge badge-neutral">0%</span>
-        </div>
-        <div class="progress-bar-track">
-          <div id="progressFill" class="progress-bar-fill"></div>
-        </div>
-        <div class="stages-grid" id="stagesGrid">
-          <div class="stage-pill" data-stage="desktop_load">1. Desktop load</div>
-          <div class="stage-pill" data-stage="links_buttons">2. Links &amp; button clicks</div>
-          <div class="stage-pill" data-stage="form_probe">3. Form probe</div>
-          <div class="stage-pill" data-stage="admin_probe">4. Admin route probe</div>
-          <div class="stage-pill" data-stage="mobile_check">5. Mobile viewport</div>
-          <div class="stage-pill" data-stage="report_build">6. Report &amp; fix prompts</div>
         </div>
       </div>
     </section>
 
     <section id="checks" class="section">
-      <h2 class="section-title">6 launch breakers checked automatically</h2>
-      <p class="section-sub">The exact failures that slip past AI coding agents when they say "Done".</p>
+      <h2 class="section-title">What breaks when AI says "Done" — caught automatically</h2>
+      <p class="section-sub">Use this alongside Lighthouse: Lighthouse measures page performance and accessibility; this scan checks interactions, funnels, and launch basics.</p>
       <div class="grid-3">
         <div class="card check-card">
-          <h3>Dead Buttons</h3>
-          <p>Clicks visible non-destructive buttons and flags any control with zero navigation, DOM update, modal, or network request.</p>
+          <h3>Multi-Page Funnel Click-Through</h3>
+          <p>Follows up to 3 safe GET navigation hops (Landing → Pricing → Signup/Checkout) to catch 4xx/5xx checkout links, broken redirects to development addresses, and Stripe test-mode keys left in prod.</p>
         </div>
         <div class="card check-card">
-          <h3>Broken Links (4xx/5xx)</h3>
-          <p>Audits internal and outbound links to catch 404 dead ends and server errors before your launch post goes live.</p>
+          <h3>390×844 Mobile Layout &amp; Hit-Tests</h3>
+          <p>Checks phone-width horizontal overflow, &lt;44px tap targets, hero CTAs pushed below the fold, broken images, and CTA hit-tests to catch sticky-header or banner overlap.</p>
         </div>
         <div class="card check-card">
-          <h3>Console &amp; Runtime Errors</h3>
-          <p>Captures uncaught JavaScript exceptions, console errors, and failed API/asset requests during load and interaction.</p>
+          <h3>Annotated Issue Screenshots</h3>
+          <p>Draws numbered red highlight boxes directly around broken buttons, covered CTAs, and overflow elements — toggle Annotated vs. Clean on unlocked reports.</p>
         </div>
         <div class="card check-card">
-          <h3>Form Submission Failures</h3>
-          <p>Safely probes visible waitlist, contact, and signup forms with dummy data to catch 4xx/5xx errors and silent no-ops.</p>
+          <h3>Social &amp; Launch-Card Preview</h3>
+          <p>Renders live X, LinkedIn, and Slack link-card previews and flags missing/broken og:image, default "Create Next App" / "Vite" titles, missing favicons, and bad mailto/tel links.</p>
         </div>
         <div class="card check-card">
-          <h3>Mobile Layout Overflows</h3>
-          <p>Tests at 390×844 phone width to pinpoint horizontal overflow elements, clipped CTAs, and tiny tap targets.</p>
+          <h3>Vibe-Code Safety &amp; Leak Checks</h3>
+          <p>Scans client bundles for exposed API keys (masked before storage), probes /.env, /.git/config, public .js.map source maps, and unauthenticated /admin routes with soft-404 guards.</p>
         </div>
         <div class="card check-card">
-          <h3>Exposed Admin Routes</h3>
-          <p>Probes common internal/admin routes while logged out (with SPA fallback guards) so private panels stay locked down.</p>
+          <h3>Verified Re-Scan Diff &amp; Sign-Off PDF</h3>
+          <p>Paste the IDE Fix Packet into Cursor, Lovable, Bolt, or Claude Code, then re-scan to verify Fixed vs. Still Broken and export a white-label client Sign-Off PDF.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="recent" class="section">
-      <h2 class="section-title">Explore a Demo Report</h2>
-      <p class="section-sub">Live automated browser scanning is currently in early access.</p>
-      <div id="recentList" class="recent-list hidden">
-        </div>
-      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
-        <button id="clearRecentBtn" class="btn btn-ghost btn-sm hidden" type="button">Clear My History</button>
-      </div>
-      <div class="recent-row" style="margin-top:16px;">
-        <div>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;"><strong>See an example report</strong><span class="badge badge-neutral">Demo fixture</span></div>
-          <div class="recent-sub">A static sample scanned from our local demo app with intentional bugs. This is not a live scan of a user's website.</div>
-        </div>
-        <a id="sampleReportLink" class="btn btn-secondary btn-sm" href="./demo.html">View Demo Report</a>
       </div>
     </section>
 
     <section id="pricing" class="section">
       <h2 class="section-title">Simple pricing for solo founders</h2>
-      <p class="section-sub">One broken signup or exposed admin route costs more than a pre-launch check.</p>
-      <div class="card" data-testid="paid-early-access" style="margin-bottom:20px;">
-        <strong>Early access for paid plans:</strong>
-        Live scanning is not yet self-service on this page. After paying through Stripe, contact <a href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20purchase" style="color:var(--accent);">jamesz111666@gmail.com</a> to arrange your scans. Pro renews monthly; contact the same email to cancel. Applicable sales tax is calculated at checkout.
-      </div>
+      <p class="section-sub">Early access pricing — start with a free scan when live scanning opens, then unlock only what you need.</p>
       <div class="grid-3">
         <div class="card pricing-card">
           <div>
@@ -152,14 +112,12 @@
             <div class="price-amount">$0 <span>/ 1 scan</span></div>
             <ul class="feature-list">
               <li>1 full desktop + mobile click-through scan</li>
-              <li>Shareable visual QA report link</li>
-              <li>Copy-paste AI fix prompts (Cursor, Lovable, v0/Bolt)</li>
-              <li>JSON &amp; Markdown export</li>
+              <li>Full summary, funnel trace &amp; social card previews</li>
+              <li>2 free findings with full evidence and copy-paste IDE Fix Packets</li>
+              <li>Actions Performed &amp; What Was Not Tested log</li>
             </ul>
           </div>
-          <button class="btn btn-secondary" type="button" onclick="document.getElementById('urlInput').focus()">
-            Try Live Scan (Early Access)
-          </button>
+          <a class="btn btn-secondary" href="./demo.html">Explore Sample Report</a>
         </div>
 
         <div class="card pricing-card featured">
@@ -168,15 +126,13 @@
             <div class="price-amount">$9 <span>one-time · 10 scans</span></div>
             <ul class="feature-list">
               <li>10 full desktop + mobile launch scans</li>
-              <li>All 6 issue detectors on every scan</li>
-              <li>Shareable visual QA reports with screenshots</li>
-              <li>Copy-paste fix prompts for Cursor, Lovable, v0/Bolt</li>
-              <li>JSON &amp; Markdown export</li>
+              <li>Unlocks existing free reports + all IDE Fix Packets</li>
+              <li>Annotated red-box screenshots &amp; Verified Re-Scan Diff</li>
+              <li>White-label Pre-Launch QA Sign-Off PDF export</li>
+              <li>90-day report retention &amp; cross-device Pass Key</li>
             </ul>
           </div>
-          <button class="btn btn-primary" type="button" data-checkout="pack" data-plan="Launch Pack ($9 one-time for 10 scans)">
-            Get Launch Pack
-          </button>
+          <a class="btn btn-primary" href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20Launch%20Pack%20Early%20Access">Request Early Access</a>
         </div>
 
         <div class="card pricing-card">
@@ -184,23 +140,45 @@
             <span class="badge badge-neutral">Pro</span>
             <div class="price-amount">$19 <span>/ month</span></div>
             <ul class="feature-list">
-              <li>Unlimited desktop + mobile click-through scans</li>
-              <li>All 6 issue detectors on every scan</li>
-              <li>Shareable visual QA reports with screenshots</li>
-              <li>Copy-paste fix prompts for Cursor, Lovable, v0/Bolt</li>
-              <li>JSON &amp; Markdown export</li>
+              <li>100 full desktop + mobile launch scans / month</li>
+              <li>Unlocks existing free reports + all IDE Fix Packets</li>
+              <li>Annotated red-box screenshots &amp; Verified Re-Scan Diff</li>
+              <li>White-label client Pre-Launch QA Sign-Off PDFs</li>
+              <li>90-day report retention &amp; cross-device Pass Key</li>
             </ul>
           </div>
-          <button class="btn btn-secondary" type="button" data-checkout="pro" data-plan="Pro ($19/mo unlimited scans)">
-            Upgrade to Pro
-          </button>
+          <a class="btn btn-secondary" href="mailto:jamesz111666@gmail.com?subject=Launch%20Click-Through%20QA%20Pro%20Early%20Access">Request Early Access</a>
         </div>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <span>Launch Click-Through QA</span>
-      <span>Scan only websites you own or have permission to test</span>
+    <section id="faq" class="section">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub">How the full scanner works. Live scanning on this page is currently in early access.</p>
+      <div id="faqList" class="faq-list">
+        <details id="faq-safety" class="faq-item"><summary>Will your scanner accidentally click Pay, Checkout, Delete, or trigger real charges?</summary><div class="faq-answer"><p>The scanner skips buttons and forms it identifies as payment or destructive actions. It checks visible labels, accessibility labels, titles, and some link addresses and attributes for actions such as pay, buy, purchase, checkout, donate, subscribe, delete, remove, cancel, unsubscribe, and log out.</p><p>It also skips forms with detected card or payment fields, recognized login forms, and search-only forms. It never enters payment details. On mobile, it taps up to 3 visible safe buttons or menu toggles and checks whether each one responds. Separately, it may fetch links to pricing or checkout pages to see whether they load.</p><p>These filters don't recognize every control, such as an unlabeled icon or a label in another language. Other clicks are real, and testing a form actually submits test data (qa-test@example.com), which can create records or trigger notifications. Use a public staging site if that would cause problems.</p></div></details>
+        <details id="faq-why-pay" class="faq-item"><summary>Why pay $9 when Lighthouse is free and I already have Cursor / Claude Code?</summary><div class="faq-answer"><p>Keep using both. Lighthouse is free and measures performance and accessibility, and your coding assistant can help fix what you give it. Launch Click-Through QA runs a ready-made browser check on your deployed site without writing tests or connecting a local browser tool to your editor.</p><p>One scan clicks up to 6 eligible buttons on desktop, tests up to 2 forms with empty and sample input, and checks the 390px mobile layout for overflow and covered buttons. It also checks links and looks for known exposed keys and admin pages that open without logging in.</p><p>The $9 Launch Pack gives you 10 scans, all findings and Fix Packets, Verified Re-Scan Diff after you deploy, and a White-Label Client Sign-Off PDF. Start with the free scan, which includes 2 free findings with full evidence and Fix Packets (the two highest-severity findings), and pay only if you want the rest.</p></div></details>
+        <details id="faq-login" class="faq-item"><summary>Does it test pages behind a login wall or authenticated dashboard?</summary><div class="faq-answer"><p>No. We scan public pages as a logged-out visitor in a fresh browser. There is no password or OAuth login flow yet, and we don't accept your account credentials.</p><p>We do request 7 common admin and internal routes, such as /admin and /dashboard, while logged out, and flag signs that one of them is accessible without authentication. That is a limited exposure check. Test your logged-in dashboard and different user roles separately.</p></div></details>
+        <details id="faq-credits" class="faq-item"><summary>How does Pass Key unlock and scan credit counting work?</summary><div class="faq-answer"><p>The $9 Launch Pack is a one-time payment for 10 scans. After Stripe confirms payment, the checkout success page shows your Pass Key once. Save it: you can enter it on the Unlock Pass Key page to use your pack in another browser or on another device.</p><p>Unlocking an existing free report uses 0 credits. Once your pack is active in that browser, reopen the report to see every finding, annotated screenshot, and Fix Packet.</p><p>Each new scan and each Verified Re-Scan uses 1 credit, reserved when the scan is accepted. If the scan fails or times out, that credit is restored. A completed scan uses a credit even if it finds no issues. Viewing reports and downloading PDFs or Markdown don't use credits.</p><p>When you reach 0 scans, your unlocked reports remain available until they expire as long as your pack is active. Buying another pack gives you a new Pass Key; the packs aren't merged.</p></div></details>
+        <details id="faq-pdf" class="faq-item"><summary>Can I send the white-label PDF directly to my agency client?</summary><div class="faq-answer"><p>Yes. With an active paid pack, enter your agency or studio name (up to 80 characters) next to Download QA Sign-Off PDF. That name appears in the header and in the Generated by footer. Downloading uses no credits, and your client doesn't need an account to open the PDF.</p><p>The PDF includes the site URL, scan time, score, severity counts, findings, actions performed, checks not performed, social preview checks, desktop and mobile screenshots, and the re-scan comparison if there is one.</p><p>The agency name is the only customizable field. There is no logo upload, client or project name field, or custom footer; put the client's name in your handoff email. Review the findings before sending. The PDF is a record of automated checks, not a signed certification.</p></div></details>
+        <details id="faq-clean" class="faq-item"><summary>What if my site gets a clean score with zero critical issues — did I waste a scan?</summary><div class="faq-answer"><p>A completed scan uses a credit whether or not it finds issues, but a clean report still gives you a record of what was checked. Every report lists the actions performed — buttons clicked, forms tested, routes visited, and mobile hit-tests — along with what was skipped or not tested.</p><p>You can download that clean report as a White-Label Client Sign-Off PDF and attach it to your client handoff, so the client sees the actual checks behind the delivery. If there are only minor issues, those will appear in the PDF too.</p><p>A clean result covers only the areas checked at that time. It doesn't guarantee that every page or every logged-in flow works.</p></div></details>
+        <details id="faq-privacy" class="faq-item"><summary>What happens to my URL, screenshots, and any exposed keys you find?</summary><div class="faq-answer"><p>We store the URL, report, and desktop and mobile screenshots on our server. Free reports are kept for 14 days; scans started with a paid pack are kept for 90 days. Unlocking an earlier free report with a paid pack extends its retention to 90 days from unlocking. Cleanup removes expired reports and their screenshots every 30 minutes.</p><p>For detected secret keys, the leak finding stores a masked version showing only the beginning and end of the key. We don't test whether a detected key works, and we don't store the contents of exposed .env or .git/config files in the report. If we find a leak, rotate that key.</p><p>Your Recent Scans list keeps your last 12 scans only in this browser. Clearing it removes that local list, not the stored reports. There's no public list of scans, but anyone with an individual report link can open the free version of that report. Share the link carefully, and don't include sensitive query parameters in the URL you scan.</p><p>To request earlier deletion, email jamesz111666@gmail.com with your report ID.</p></div></details>
+        <details id="faq-limits" class="faq-item"><summary>How do you avoid false positives, and what don't you test?</summary><div class="faq-answer"><p>Admin and sensitive-file checks compare results with a page that doesn't exist, which reduces false alarms on sites that show the same page for every URL. We ignore some errors from external sites that block automated checks, and the same issue is recorded only once per scan. Buttons are counted as responsive when they open a file picker, make a request, navigate, or change the page. Automated checks can still be wrong: a slow button or a CAPTCHA-protected form may be flagged. Review the evidence before changing your code.</p><p>We don't bypass CAPTCHAs, complete real Stripe checkouts or other payments, or test email verification and email delivery. We don't test logged-in flows, different user roles, physical phones, Safari, or Firefox. This isn't a full penetration test, performance test, or accessibility audit.</p><p>Each scan is a limited sample: clicks and form tests run on the starting page, plus up to 15 links and up to 3 linked pricing, signup, or checkout destinations.</p></div></details>
+        <details id="faq-platforms" class="faq-item"><summary>Does this work with Lovable, Bolt, v0, Replit, Cursor, Webflow, Framer, and custom Next.js sites?</summary><div class="faq-answer"><p>Yes. The scanner opens your site in a real browser, so it works with any publicly reachable HTTPS URL that you own or have permission to test, regardless of which tool built it. Use a published or public preview URL; we can't scan development-only local addresses, private networks, or password-protected previews.</p><p>You'll get dedicated Fix Packets for Cursor, Lovable, Bolt, and Claude Code. The Bolt Fix Packet also works in v0. For Webflow and Framer, use any Fix Packet as a reference and apply the change in that platform's editor. You don't need to connect your account or repository.</p></div></details>
+        <details id="faq-refund" class="faq-item"><summary>What if it doesn't catch anything useful or I'm not happy with the report?</summary><div class="faq-answer"><p>If a finding looks wrong or you have a question about billing, email jamesz111666@gmail.com. Include your report ID or Stripe receipt so we can help.</p></div></details>
+      </div>
+    </section>
+
+    <footer class="site-footer site-footer-stack">
+      <div class="footer-top">
+        <span><strong>Launch Click-Through QA</strong> · Early Access Preview</span>
+        <span><a href="./pre-launch-checklist/">Pre-Launch QA Checklist</a> · <a href="./vibe-code-launch-qa/">Vibe-Code Launch QA Guide</a> · <a href="./demo.html">View Interactive Sample Report →</a></span>
+      </div>
+      <div class="footer-disclosure">
+        <strong>Safety &amp; Privacy:</strong> Public-page checks only — the scanner skips payment forms, login forms, and destructive/account-mutating buttons (delete, cancel, unsubscribe, logout), and never submits real credentials or cards. Non-payment public test forms may receive dummy test input (use staging if that matters). Any detected secret patterns are automatically masked before storage or display. Reports auto-expire after 14 days (free) or 90 days (paid).
+        <br />
+        <strong>Billing &amp; Support:</strong> Questions about early access, Launch Pack, or Pro? Email <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>.
+      </div>
     </footer>
   </main>
 

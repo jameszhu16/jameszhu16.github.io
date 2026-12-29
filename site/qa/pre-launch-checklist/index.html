@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance &amp; Agency Pre-Launch Website QA Checklist (2026) | Launch Click-Through QA</title>
+  <meta name="description" content="A practical pre-launch QA checklist for freelancers and agencies: desktop navigation, 390×844 mobile touch, forms and funnels, social share cards, leak hygiene, and client sign-off." />
+  <link rel="canonical" href="https://jamesjz.com/qa/pre-launch-checklist/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Launch Click-Through QA" />
+  <meta property="og:title" content="Freelance &amp; Agency Pre-Launch Website QA Checklist (2026) | Launch Click-Through QA" />
+  <meta property="og:description" content="A practical pre-launch QA checklist for freelancers and agencies: desktop navigation, 390×844 mobile touch, forms and funnels, social share cards, leak hygiene, and client sign-off." />
+  <meta property="og:url" content="https://jamesjz.com/qa/pre-launch-checklist/" />
+  <meta property="og:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Freelance &amp; Agency Pre-Launch Website QA Checklist (2026) | Launch Click-Through QA" />
+  <meta name="twitter:description" content="A practical pre-launch QA checklist for freelancers and agencies: desktop navigation, 390×844 mobile touch, forms and funnels, social share cards, leak hygiene, and client sign-off." />
+  <meta name="twitter:image" content="https://jamesjz.com/qa/og-qa.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .guide-hero { padding: 48px 0 20px; }
+    .guide-hero h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 12px 0; }
+    .guide-hero p { color: var(--text-muted); font-size: 17px; max-width: 760px; margin: 0; }
+    .check-toolbar { position: sticky; top: 64px; z-index: 20; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 22px 0 8px; }
+    .check-toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .check-count { font-weight: 600; }
+    .check-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .progress-track { height: 8px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+    .check-status { min-height: 20px; margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
+    .check-group { margin-top: 28px; }
+    .check-group h2 { font-size: 20px; margin: 0 0 10px; }
+    .check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .check-list label { display: flex; gap: 12px; align-items: flex-start; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer; }
+    .check-list input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+    .check-list input:checked + span { color: var(--text-muted); text-decoration: line-through; }
+    .guide-cta { margin: 40px 0 28px; padding: 24px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-card); }
+    .guide-cta h2 { margin: 0 0 8px; font-size: 22px; }
+    .guide-cta p { margin: 0 0 16px; color: var(--text-muted); }
+    .guide-cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .guide-note { color: var(--text-dim); font-size: 13px; }
+    @media (max-width: 640px) { .check-toolbar { top: 96px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">QA</span>
+        <span>Launch Click-Through QA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html#checks">What it checks</a>
+        <a href="../demo.html">Interactive Sample</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="guide-hero">
+      <div class="eyebrow">Free checklist · 2026</div>
+      <h1>Freelance &amp; Agency Pre-Launch Website QA Checklist</h1>
+      <p>Work through these checks before you hand a site to a client. Tick items as you go; progress is saved in this browser only. Nothing is uploaded.</p>
+    </section>
+
+    <div class="check-toolbar">
+      <div class="check-toolbar-row">
+        <span class="check-count" id="checkCount" aria-live="polite">0 of 29 complete (0%)</span>
+        <div class="check-actions">
+          <button class="btn btn-secondary btn-sm" id="copySummary" type="button">Copy Summary</button>
+          <button class="btn btn-secondary btn-sm" id="resetChecklist" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="progress-track" id="progressBar" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="check-status" id="checkStatus" role="status"></p>
+    </div>
+
+      <section class="check-group" aria-labelledby="group-0">
+        <h2 id="group-0">1. Desktop & Navigation</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check-id="c1" /> <span>Open the published URL in a fresh desktop browser window and confirm the homepage loads without console errors.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c2" /> <span>Click every header and footer navigation link and confirm each lands on the intended page.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c3" /> <span>Click the primary call-to-action and confirm it reaches the signup, contact, or booking step.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c4" /> <span>Check that the logo links back to the homepage.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c5" /> <span>Look for placeholder text such as “Lorem ipsum”, “TODO”, or template copy left from the starter.</span></label></li>
+        </ul>
+      </section>
+      <section class="check-group" aria-labelledby="group-1">
+        <h2 id="group-1">2. 390×844 Mobile & Touch</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check-id="c6" /> <span>Resize to 390×844 (or use device emulation) and confirm there is no horizontal scrolling.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c7" /> <span>Open the mobile menu and confirm every link is reachable and the menu closes again.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c8" /> <span>Check that a sticky header or cookie banner does not cover the primary button.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c9" /> <span>Confirm buttons and links are large enough to tap comfortably (about 44×44px).</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c10" /> <span>Scroll the full page and look for overlapping text, clipped images, or cut-off buttons.</span></label></li>
+        </ul>
+      </section>
+      <section class="check-group" aria-labelledby="group-2">
+        <h2 id="group-2">3. Forms & Conversion Funnel</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check-id="c11" /> <span>Submit each public form empty and confirm clear validation messages appear.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c12" /> <span>Submit each form with valid test details and confirm the success state or confirmation email path.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c13" /> <span>Follow the funnel from landing page to pricing to signup and confirm no step returns an error.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c14" /> <span>Confirm thank-you or confirmation pages load and say what happens next.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c15" /> <span>Use a staging site for any form that creates real records or sends notifications.</span></label></li>
+        </ul>
+      </section>
+      <section class="check-group" aria-labelledby="group-3">
+        <h2 id="group-3">4. Social / OG Share Cards</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check-id="c16" /> <span>Paste the URL into a link preview tool or chat app and confirm the title, description, and image appear.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c17" /> <span>Confirm og:image loads (not a 404) and is roughly 1200×630.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c18" /> <span>Check that the page title is specific, not a starter default such as “Create Next App”.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c19" /> <span>Confirm the favicon appears in the browser tab.</span></label></li>
+        </ul>
+      </section>
+      <section class="check-group" aria-labelledby="group-4">
+        <h2 id="group-4">5. Security & Leak Hygiene</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check-id="c20" /> <span>View page source and bundled JavaScript for exposed API keys, tokens, or passwords.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c21" /> <span>Confirm /.env and /.git/config are not publicly readable.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c22" /> <span>Confirm source maps are not published if they reveal private code.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c23" /> <span>Open /admin and /dashboard while logged out and confirm they require authentication.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c24" /> <span>Confirm the site loads over HTTPS with no mixed-content warnings.</span></label></li>
+        </ul>
+      </section>
+      <section class="check-group" aria-labelledby="group-5">
+        <h2 id="group-5">6. Client Sign-Off</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check-id="c25" /> <span>Record which pages, buttons, and forms were checked, and which were not.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c26" /> <span>List any remaining issues with severity and who owns each fix.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c27" /> <span>Re-check fixed issues after deployment.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c28" /> <span>Send the client a short handoff note with the report and remaining caveats.</span></label></li>
+          <li><label><input type="checkbox" data-check-id="c29" /> <span>Get written approval from the client before launch.</span></label></li>
+        </ul>
+      </section>
+
+    <p class="guide-note">This checklist is a manual review aid. It does not replace testing logged-in flows, payments, or real devices.</p>
+      <div class="guide-cta">
+        <h2>Want a browser to run these checks for you?</h2>
+        <p>Hosted live scanning is in early access. You can inspect a real sample report now, or request early access from the overview page.</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary" href="../demo.html">View the interactive sample report</a>
+          <a class="btn btn-secondary" href="../index.html">Request early access</a>
+        </div>
+      </div>
+    <footer class="site-footer site-footer-stack">
+      <div class="footer-top">
+        <span><strong>Launch Click-Through QA</strong> · Early Access Preview</span>
+        <span><a href="../vibe-code-launch-qa/">Vibe-Code Launch QA Guide</a> · <a href="../demo.html">View Interactive Sample Report →</a></span>
+      </div>
+      <div class="footer-disclosure">
+        <strong>Safety &amp; Privacy:</strong> Public-page checks only — the scanner skips payment forms, login forms, and destructive/account-mutating buttons (delete, cancel, unsubscribe, logout), and never submits real credentials or cards. Non-payment public test forms may receive dummy test input (use staging if that matters). Any detected secret patterns are automatically masked before storage or display. Reports auto-expire after 14 days (free) or 90 days (paid).
+        <br />
+        <strong>Billing &amp; Support:</strong> Questions about early access, Launch Pack, or Pro? Email <a href="mailto:jamesz111666@gmail.com">jamesz111666@gmail.com</a>.
+      </div>
+    </footer>
+  </main>
+  <script>
+  (function () {
+    var KEY = "lcqa-prelaunch-checklist-v1";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-check-id]'));
+    var countEl = document.getElementById("checkCount");
+    var fill = document.getElementById("progressFill");
+    var bar = document.getElementById("progressBar");
+    var status = document.getElementById("checkStatus");
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function save(state) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+    }
+    function render() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      countEl.textContent = done + " of " + boxes.length + " complete (" + pct + "%)";
+      fill.style.width = pct + "%";
+      bar.setAttribute("aria-valuenow", String(pct));
+    }
+    var saved = load();
+    boxes.forEach(function (b) {
+      b.checked = saved[b.getAttribute("data-check-id")] === true;
+      b.addEventListener("change", function () {
+        var state = load();
+        state[b.getAttribute("data-check-id")] = b.checked;
+        save(state);
+        render();
+      });
+    });
+    document.getElementById("resetChecklist").addEventListener("click", function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      save({});
+      render();
+      status.textContent = "Checklist reset.";
+    });
+    document.getElementById("copySummary").addEventListener("click", function () {
+      var lines = ["Pre-launch QA checklist summary"];
+      var groups = document.querySelectorAll(".check-group");
+      Array.prototype.forEach.call(groups, function (g) {
+        lines.push("", g.querySelector("h2").textContent);
+        Array.prototype.forEach.call(g.querySelectorAll('input[type="checkbox"]'), function (b) {
+          lines.push((b.checked ? "[x] " : "[ ] ") + b.nextElementSibling.textContent.trim());
+        });
+      });
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      lines.push("", done + " of " + boxes.length + " complete");
+      var text = lines.join("\n");
+      function fallback() {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        area.remove();
+        return ok;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { status.textContent = "Summary copied."; }, function () {
+          status.textContent = fallback() ? "Summary copied." : "Could not copy the summary.";
+        });
+      } else {
+        status.textContent = fallback() ? "Summary copied." : "Could not copy the summary.";
+      }
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
